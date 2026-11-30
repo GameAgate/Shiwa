@@ -24,7 +24,7 @@ export interface PortalEntry {
 export const RESIDENT_RULES_URL =
   'https://docs.google.com/document/d/1P4omTnmGA5_WZKEAA0p4XlVNby7c9fW-FduasF0kSRE/edit?usp=sharing';
 
-export const FLAG_IMAGE_URL = '/assets/aistudio/image_41adf76b.png';
+export const FLAG_IMAGE_URL = './assets/aistudio/image_41adf76b.png';
 
 export const PORTAL_ENTRIES: PortalEntry[] = [
   {
@@ -130,24 +130,24 @@ export interface BulletinImageItem {
 }
 
 export const BULLETIN_IMAGES: BulletinImageItem[] = [
-  { order: 1, src: '/assets/aistudio/1_0f078815.jpg', alt: '斯和府公告 第 1 則' },
-  { order: 2, src: '/assets/aistudio/2_494cccc7.jpg', alt: '斯和府公告 第 2 則' },
-  { order: 3, src: '/assets/aistudio/3_53b53b05.jpg', alt: '斯和府公告 第 3 則' },
-  { order: 4, src: '/assets/aistudio/4_47824f0f.jpg', alt: '斯和府公告 第 4 則' },
-  { order: 5, src: '/assets/aistudio/5_6c5822aa.jpg', alt: '斯和府公告 第 5 則' },
-  { order: 6, src: '/assets/aistudio/6_5cd963e9.jpg', alt: '斯和府公告 第 6 則' },
-  { order: 7, src: '/assets/aistudio/7_11aba671.jpg', alt: '斯和府公告 第 7 則' },
-  { order: 8, src: '/assets/aistudio/8_52c17f03.jpg', alt: '斯和府公告 第 8 則' },
-  { order: 9, src: '/assets/aistudio/9_d1475154.jpg', alt: '斯和府公告 第 9 則' },
-  { order: 10, src: '/assets/aistudio/10_ce938719.jpg', alt: '斯和府公告 第 10 則' },
-  { order: 11, src: '/assets/aistudio/11_55a871d5.jpg', alt: '斯和府公告 第 11 則' },
-  { order: 12, src: '/assets/aistudio/12_707b1da3.jpg', alt: '斯和府公告 第 12 則' },
-  { order: 13, src: '/assets/aistudio/13_2bb7339c.jpg', alt: '斯和府公告 第 13 則' },
-  { order: 14, src: '/assets/aistudio/14_3d061d60.jpg', alt: '斯和府公告 第 14 則' },
-  { order: 15, src: '/assets/aistudio/15_bc28b79f.jpg', alt: '斯和府公告 第 15 則' },
-  { order: 16, src: '/assets/aistudio/16_1a9b57f4.jpg', alt: '斯和府公告 第 16 則' },
-  { order: 17, src: '/assets/aistudio/17_4436e8c2.jpg', alt: '斯和府公告 第 17 則' },
-  { order: 18, src: '/assets/aistudio/18_6026027e.jpg', alt: '斯和府公告 第 18 則' },
-  { order: 19, src: '/assets/aistudio/19_c2b976e7.jpg', alt: '斯和府公告 第 19 則' },
-  { order: 20, src: '/assets/aistudio/20_8fffb1e8.jpg', alt: '斯和府公告 第 20 則' },
+  { order: 1, src: './assets/aistudio/1_0f078815.jpg', alt: '斯和府公告 第 1 則' },
+  { order: 2, src: './assets/aistudio/2_494cccc7.jpg', alt: '斯和府公告 第 2 則' },
+  { order: 3, src: './assets/aistudio/3_53b53b05.jpg', alt: '斯和府公告 第 3 則' },
+  { order: 4, src: './assets/aistudio/4_47824f0f.jpg', alt: '斯和府公告 第 4 則' },
+  { order: 5, src: './assets/aistudio/5_6c5822aa.jpg', alt: '斯和府公告 第 5 則' },
+  { order: 6, src: './assets/aistudio/6_5cd963e9.jpg', alt: '斯和府公告 第 6 則' },
+  { order: 7, src: './assets/aistudio/7_11aba671.jpg', alt: '斯和府公告 第 7 則' },
+  { order: 8, src: './assets/aistudio/8_52c17f03.jpg', alt: '斯和府公告 第 8 則' },
+  { order: 9, src: './assets/aistudio/9_d1475154.jpg', alt: '斯和府公告 第 9 則' },
+  { order: 10, src: './assets/aistudio/10_ce938719.jpg', alt: '斯和府公告 第 10 則' },
+  { order: 11, src: './assets/aistudio/11_55a871d5.jpg', alt: '斯和府公告 第 11 則' },
+  { order: 12, src: './assets/aistudio/12_707b1da3.jpg', alt: '斯和府公告 第 12 則' },
+  { order: 13, src: './assets/aistudio/13_2bb7339c.jpg', alt: '斯和府公告 第 13 則' },
+  { order: 14, src: './assets/aistudio/14_3d061d60.jpg', alt: '斯和府公告 第 14 則' },
+  { order: 15, src: './assets/aistudio/15_bc28b79f.jpg', alt: '斯和府公告 第 15 則' },
+  { order: 16, src: './assets/aistudio/16_1a9b57f4.jpg', alt: '斯和府公告 第 16 則' },
+  { order: 17, src: './assets/aistudio/17_4436e8c2.jpg', alt: '斯和府公告 第 17 則' },
+  { order: 18, src: './assets/aistudio/18_6026027e.jpg', alt: '斯和府公告 第 18 則' },
+  { order: 19, src: './assets/aistudio/19_c2b976e7.jpg', alt: '斯和府公告 第 19 則' },
+  { order: 20, src: './assets/aistudio/20_8fffb1e8.jpg', alt: '斯和府公告 第 20 則' },
 ];
