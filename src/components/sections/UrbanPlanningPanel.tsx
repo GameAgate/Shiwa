@@ -29,12 +29,18 @@ export function UrbanPlanningPanel({ activeSubId }: UrbanPlanningPanelProps) {
       <div className="mt-6 rounded-xl border border-indigo-300/18 bg-[#050816]/85 p-5 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-300/12 pb-4">
           <div>
-            <div className="flex items-center gap-2 text-xs text-blue-300/80">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-blue-300/80">
               <span>{item.label}</span>
               {item.subtitle && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span className="text-indigo-200">{item.subtitle}</span>
+                </>
+              )}
+              {item.description && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-slate-300">{item.description}</span>
                 </>
               )}
             </div>
@@ -70,6 +76,17 @@ export function UrbanPlanningPanel({ activeSubId }: UrbanPlanningPanelProps) {
                 className="max-h-[580px] w-full object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.01]"
               />
             </button>
+          ) : brokenImages[item.id] ? (
+            <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-dashed border-indigo-300/20 bg-slate-950/50 px-6 py-12 text-center">
+              <Map className="h-8 w-8 text-indigo-300/60" aria-hidden="true" />
+              <p className="font-display mt-3 text-lg font-medium tracking-wider text-slate-200">
+                {item.label}
+                {item.subtitle ? `（${item.subtitle}）` : ''}
+              </p>
+              <p className="mt-2 text-xs text-slate-400">
+                圖片載入失敗，請稍後重試
+              </p>
+            </div>
           ) : (
             <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-dashed border-indigo-300/20 bg-slate-950/50 px-6 py-12 text-center">
               <Map className="h-8 w-8 text-indigo-300/60" aria-hidden="true" />
@@ -95,7 +112,7 @@ export function UrbanPlanningPanel({ activeSubId }: UrbanPlanningPanelProps) {
         <h2 className="font-display mt-4 text-2xl font-semibold tracking-wider text-white">
           道路圖
         </h2>
-        <p className="mt-2 text-sm text-slate-300/85">暫不開放</p>
+        <p className="mt-2 text-sm text-slate-300/85">未開放</p>
       </div>
     );
   }
@@ -180,13 +197,13 @@ export function UrbanPlanningPanel({ activeSubId }: UrbanPlanningPanelProps) {
               <span className="font-display text-base font-semibold tracking-wider whitespace-nowrap">
                 {city.label}
               </span>
-              {city.subtitle && (
+              {(city.subtitle || city.description) && (
                 <span
-                  className={`mt-1 text-xs ${
+                  className={`mt-1 text-xs leading-snug ${
                     isActive ? 'text-blue-200' : 'text-slate-400'
                   }`}
                 >
-                  {city.subtitle}
+                  {[city.subtitle, city.description].filter(Boolean).join(' · ')}
                 </span>
               )}
             </button>

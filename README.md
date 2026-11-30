@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 斯和府官方政務與城市典章網站
 
-# Run and deploy your AI Studio app
+斯和府政務資訊門戶，整合都市規劃圖資、府史歷任官員典藏、居民事務名冊查詢、商業登記開業申請與斯和府公告瀏覽功能。
 
-This contains everything you need to run your app locally.
+## 主要功能
 
-View your app in AI Studio: https://ai.studio/apps/d9f506ce-43a4-4815-bc39-be76cdad3bc6
+- **都市規劃**：檢視維爾多高速公路路網圖、各行政區劃圖與各城市分區都市計畫。
+- **府史**：查閱斯和縣知事、斯和府長及轄下各市長歷任名錄。
+- **居民事務**：查詢斯和府人口統計、各區戶籍登記、居住登記與現行住址規準。
+- **商業登記**：瀏覽府內已登記商店名錄與填寫申請開業表單（可產生並複製申請清單）。
+- **斯和府公告**：依序瀏覽第 1 至 20 則斯和府公告圖檔。
 
-## Run Locally
+## 本地開發
 
-**Prerequisites:**  Node.js
+```bash
+# 安裝相依套件
+npm install
 
+# 啟動本地開發伺服器 (http://localhost:3000)
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 建置與檢查
+
+```bash
+# 型別檢查
+npm run lint
+
+# 產生正式建置檔案
+npm run build
+```

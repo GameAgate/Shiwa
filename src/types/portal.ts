@@ -3,7 +3,9 @@ export type PortalSectionId =
   | 'urban-planning'
   | 'history'
   | 'resident-affairs'
-  | 'commercial-registration';
+  | 'commercial-registration'
+  | 'resident-rules'
+  | 'prefecture-anthem';
 
 export interface SubSectionItem {
   id: string;
@@ -11,8 +13,8 @@ export interface SubSectionItem {
   description: string;
 }
 
-export interface PortalEntry {
-  id: Exclude<PortalSectionId, 'home'>;
+export interface CorePortalEntry {
+  id: 'urban-planning' | 'history' | 'resident-affairs' | 'commercial-registration';
   title: string;
   englishTitle: string;
   summary: string;
@@ -21,12 +23,9 @@ export interface PortalEntry {
   subSections: SubSectionItem[];
 }
 
-export const RESIDENT_RULES_URL =
-  'https://docs.google.com/document/d/1P4omTnmGA5_WZKEAA0p4XlVNby7c9fW-FduasF0kSRE/edit?usp=sharing';
-
 export const FLAG_IMAGE_URL = './assets/aistudio/image_41adf76b.png';
 
-export const PORTAL_ENTRIES: PortalEntry[] = [
+export const PORTAL_ENTRIES: CorePortalEntry[] = [
   {
     id: 'urban-planning',
     title: '都市規劃',
@@ -70,12 +69,17 @@ export const PORTAL_ENTRIES: PortalEntry[] = [
       {
         id: 'former-officials',
         label: '歷任官員',
-        description: '查閱歷屆府尹、各處室首長任期名錄與重要政務紀實。',
+        description: '查閱歷屆府長任期名錄。',
       },
       {
         id: 'prefecture-history',
         label: '縣府歷史',
         description: '回顧斯和府建府始末、重大建設歷程與歷史轉折檔案。',
+      },
+      {
+        id: 'historical-elections',
+        label: '歷史選舉',
+        description: '查閱歷屆斯和縣長一級首長選舉得票比例紀錄。',
       },
     ],
   },
@@ -91,7 +95,7 @@ export const PORTAL_ENTRIES: PortalEntry[] = [
       {
         id: 'member-directory',
         label: '成員查看',
-        description: '瀏覽已登錄之斯和府成員名冊、身分組別與基本資料檢索。',
+        description: '瀏覽已登錄之斯和府成員名冊與基本資料檢索。',
       },
       {
         id: 'residence-lookup',
@@ -112,12 +116,12 @@ export const PORTAL_ENTRIES: PortalEntry[] = [
       {
         id: 'shop-directory',
         label: '商店一覽',
-        description: '檢視府內已完成登記之合法商號、營業類別與店鋪所在分區。',
+        description: '檢視府內已完成登記之合法商號、營業類別與店鋪所在座標。',
       },
       {
         id: 'business-application',
         label: '申請開業',
-        description: '查閱商號設立規範、場址申請要件並進行開業登記申報。',
+        description: '填寫商號設立資料並產生申請清單，供提交府長審核。',
       },
     ],
   },

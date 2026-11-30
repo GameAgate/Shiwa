@@ -8,25 +8,27 @@ import {
   ArrowRight,
   Building2,
   Compass,
-  ExternalLink,
   Landmark,
+  Music,
   ScrollText,
   Users,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AuroraBackground } from './components/AuroraBackground';
 import { BulletinDrawer } from './components/BulletinDrawer';
+import { PrefectureAnthemPage } from './components/PrefectureAnthemPage';
 import { PrefectureEmblem } from './components/PrefectureEmblem';
+import { ResidentRulesPage } from './components/ResidentRulesPage';
 import { SectionPreview } from './components/SectionPreview';
 import { TopNav } from './components/TopNav';
 import {
+  CorePortalEntry,
   FLAG_IMAGE_URL,
   PORTAL_ENTRIES,
   PortalSectionId,
-  RESIDENT_RULES_URL,
 } from './types/portal';
 
-const PORTAL_ICONS: Record<Exclude<PortalSectionId, 'home'>, typeof Compass> = {
+const PORTAL_ICONS: Record<CorePortalEntry['id'], typeof Compass> = {
   'urban-planning': Compass,
   history: Landmark,
   'resident-affairs': Users,
@@ -113,7 +115,7 @@ export default function App() {
                   </div>
 
                   <p className="text-xs font-medium tracking-[0.28em] text-blue-200/80">
-                    SIHE PREFECTURE · 北境極光政務典章門戶
+                    Shiwa Prefecture
                   </p>
 
                   <h1
@@ -129,7 +131,7 @@ export default function App() {
                   />
 
                   <p className="mt-6 max-w-xl text-sm leading-relaxed tracking-wide text-slate-200/85 md:text-base">
-                    承載城邦百年輿圖與現代治理秩序，匯集都市規劃、府史典藏、居民事務與商業登記之核心入口。
+                    維爾多第一大一級行政區，承載多月歷史，具民俗風情之府。
                   </p>
                 </div>
 
@@ -203,13 +205,12 @@ export default function App() {
                 })}
               </nav>
 
-              {/* Resident Rules External Portal Button */}
-              <div className="mt-5 w-full">
-                <a
-                  href={RESIDENT_RULES_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group aurora-glass-card relative flex min-h-[76px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-6 py-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400/55 hover:shadow-[0_12px_40px_rgba(124,58,237,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:flex-row sm:items-center"
+              {/* Resident Rules & Prefecture Anthem Portal Buttons */}
+              <div className="mt-5 grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('resident-rules')}
+                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-6 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400/55 hover:shadow-[0_12px_40px_rgba(124,58,237,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:flex-row sm:items-center cursor-pointer"
                 >
                   <span
                     aria-hidden="true"
@@ -224,16 +225,66 @@ export default function App() {
                         居民守則
                       </div>
                       <p className="mt-0.5 text-xs text-slate-300/80">
-                        斯和府全體居民公約、自治規範與共同生活準則文件
+                        斯和縣居民入住守則、公會保障與自治條例
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 transition-colors group-hover:text-blue-200 whitespace-nowrap shrink-0">
-                    <span>開啟守則文件</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-blue-200 whitespace-nowrap shrink-0">
+                    <span>進入</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
-                </a>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('prefecture-anthem')}
+                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-6 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/55 hover:shadow-[0_12px_40px_rgba(37,99,235,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:flex-row sm:items-center cursor-pointer"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-300/25 bg-blue-950/50 text-blue-200 transition-colors group-hover:border-blue-300/55 group-hover:text-white shrink-0">
+                      <Music className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <div className="font-display text-lg font-bold tracking-[0.14em] text-white group-hover:text-blue-100">
+                        府歌
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-300/80">
+                        斯和府府歌歌詞典藏與吟唱全文
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-purple-200 whitespace-nowrap shrink-0">
+                    <span>進入</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
               </div>
+            </motion.div>
+          ) : activeSection === 'resident-rules' ? (
+            <motion.div
+              key="resident-rules"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full"
+            >
+              <ResidentRulesPage onBackHome={() => setActiveSection('home')} />
+            </motion.div>
+          ) : activeSection === 'prefecture-anthem' ? (
+            <motion.div
+              key="prefecture-anthem"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full"
+            >
+              <PrefectureAnthemPage onBackHome={() => setActiveSection('home')} />
             </motion.div>
           ) : (
             <motion.div
@@ -271,14 +322,21 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <span>商業登記</span>
             <span aria-hidden="true">·</span>
-            <a
-              href={RESIDENT_RULES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-indigo-200 transition-colors"
+            <button
+              type="button"
+              onClick={() => setActiveSection('resident-rules')}
+              className="hover:text-indigo-200 transition-colors cursor-pointer"
             >
               居民守則
-            </a>
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => setActiveSection('prefecture-anthem')}
+              className="hover:text-indigo-200 transition-colors cursor-pointer"
+            >
+              府歌
+            </button>
           </div>
         </div>
       </footer>

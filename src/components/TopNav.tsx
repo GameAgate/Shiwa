@@ -1,4 +1,4 @@
-import { PORTAL_ENTRIES, PortalSectionId, RESIDENT_RULES_URL } from '../types/portal';
+import { PORTAL_ENTRIES, PortalSectionId } from '../types/portal';
 
 interface TopNavProps {
   activeSection: PortalSectionId;
@@ -43,14 +43,22 @@ export function TopNav({ activeSection, onNavigate, onToggleBulletin }: TopNavPr
               </button>
             );
           })}
-          <a
-            href={RESIDENT_RULES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative py-2 text-sm font-medium tracking-wider text-slate-300/80 transition-colors duration-200 hover:text-indigo-100 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 rounded-sm"
+          <button
+            type="button"
+            onClick={() => onNavigate('resident-rules')}
+            className={`relative py-2 text-sm font-medium tracking-wider transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 rounded-sm ${
+              activeSection === 'resident-rules'
+                ? 'text-blue-200'
+                : 'text-slate-300/80 hover:text-indigo-100'
+            }`}
           >
             居民守則
-          </a>
+            <span
+              className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 transition-transform duration-200 origin-center ${
+                activeSection === 'resident-rules' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+              }`}
+            />
+          </button>
         </nav>
 
         {/* Zone 3: 1 primary action */}

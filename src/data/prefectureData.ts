@@ -2,41 +2,42 @@ export interface MapRegionItem {
   id: string;
   label: string;
   subtitle?: string;
+  description?: string;
   imageUrl?: string;
   alt: string;
 }
 
 export const HIGHWAY_MAP: MapRegionItem = {
   id: 'highway',
-  label: '維爾多 高速道路路網圖',
+  label: '維爾多 高速公路路網圖',
   subtitle: '2026.10.17 路網示意圖',
-  imageUrl: '/assets/aistudio/_____________7__4d0a1cdb.png',
-  alt: '維爾多 高速道路路網圖',
+  imageUrl: './assets/aistudio/_____________7__4d0a1cdb.png',
+  alt: '維爾多 高速公路路網圖',
 };
 
 export const ADMINISTRATIVE_REGIONS: MapRegionItem[] = [
   {
     id: 'sihe',
     label: '斯和府',
-    imageUrl: '/assets/aistudio/____c38b7f35.png',
+    imageUrl: './assets/aistudio/____c38b7f35.png',
     alt: '斯和府行政區劃圖',
   },
   {
     id: 'tsuru',
     label: '都留縣',
-    imageUrl: '/assets/aistudio/____2ae0a555.png',
+    imageUrl: './assets/aistudio/____2ae0a555.png',
     alt: '都留縣行政區劃圖',
   },
   {
     id: 'nanping',
     label: '南平縣',
-    imageUrl: '/assets/aistudio/____af2a97f4.png',
+    imageUrl: './assets/aistudio/____af2a97f4.png',
     alt: '南平縣行政區劃圖',
   },
   {
     id: 'southern-region',
     label: '南部地方',
-    imageUrl: '/assets/aistudio/_____293d68a5.png',
+    imageUrl: './assets/aistudio/_____293d68a5.png',
     alt: '南部地區行政區劃圖',
   },
 ];
@@ -46,34 +47,41 @@ export const ZONING_CITIES: MapRegionItem[] = [
     id: 'sihe-city',
     label: '斯和市',
     subtitle: '第一大城',
-    imageUrl: '/assets/aistudio/____3ab2c78c.png',
+    description: '歷史風情大城市',
+    imageUrl: './assets/aistudio/____3ab2c78c.png',
     alt: '斯和市分區都市計畫圖',
   },
   {
     id: 'yachiyo-city',
     label: '八千代市',
     subtitle: '第二大城',
-    imageUrl: '/assets/aistudio/_____21502941.png',
+    description: '日式都市',
+    imageUrl: './assets/aistudio/_____21502941.png',
     alt: '八千代市分區都市計畫圖',
   },
   {
     id: 'moriya-city',
     label: '守矢市',
     subtitle: '第五大城',
-    imageUrl: '/assets/aistudio/____e5ea5e88.png',
+    description: '金融重鎮',
+    imageUrl: './assets/aistudio/____e5ea5e88.png',
     alt: '守矢市分區都市計畫圖',
   },
   {
     id: 'mikawa-city',
     label: '三河市',
     subtitle: '第四大城',
+    description: '江戶風都市',
+    imageUrl: './assets/aistudio/____1a30ae56.png',
     alt: '三河市分區都市計畫圖',
   },
   {
     id: 'sakamoto-city',
     label: '坂本市',
     subtitle: '第三大城',
-    alt: '坂本市分區都市計畫圖',
+    description: '日式現代城市',
+    imageUrl: './assets/aistudio/____e2f1fbb2.png',
+    alt: '坂本市（坂本北）分區都市計畫圖',
   },
 ];
 
@@ -133,11 +141,11 @@ export const OFFICIALS_HISTORY: OfficialOfficeGroup[] = [
   },
   {
     id: 'yachiyo-mayor',
-    officeTitle: '八千代市',
+    officeTitle: '八千代市長',
     phases: [
       {
         terms: [
-          { term: '第 1 任', name: 'mememememan' },
+          { term: '第 1 任', name: 'memememememan' },
           { term: '第 2 任', name: '_phantomXX_' },
           { term: '第 3 任', name: '_phantomXX_' },
           { term: '第 4 任', name: '_phantomXX_' },
@@ -148,7 +156,7 @@ export const OFFICIALS_HISTORY: OfficialOfficeGroup[] = [
   },
   {
     id: 'moriya-mayor',
-    officeTitle: '守矢市',
+    officeTitle: '守矢市長',
     phases: [
       {
         terms: [
@@ -161,7 +169,7 @@ export const OFFICIALS_HISTORY: OfficialOfficeGroup[] = [
   },
   {
     id: 'mikawa-mayor',
-    officeTitle: '三河市',
+    officeTitle: '三河市長',
     phases: [
       {
         terms: [
@@ -174,7 +182,7 @@ export const OFFICIALS_HISTORY: OfficialOfficeGroup[] = [
   },
   {
     id: 'sakamoto-mayor',
-    officeTitle: '坂本市',
+    officeTitle: '坂本市長',
     phases: [
       {
         terms: [
@@ -188,10 +196,10 @@ export const OFFICIALS_HISTORY: OfficialOfficeGroup[] = [
 
 export const POPULATION_METRICS = [
   { label: '總居民數', value: '44' },
-  { label: '已登記縣民數', value: '38' },
+  { label: '已登記府民數', value: '38' },
   { label: '流動人口(居民)', value: '3' },
-  { label: '不活躍 (26/9/18)', value: '14' },
-  { label: '中央統計活耀人口', value: '8' },
+  { label: '不活躍 (2026.09.18)', value: '14' },
+  { label: '中央統計活躍人口', value: '8' },
 ];
 
 export interface DistrictRoster {
@@ -236,11 +244,11 @@ export const HOUSEHOLD_REGISTRATIONS: DistrictRoster[] = [
     members: ['wujimjin', '.Zfy716'],
   },
   {
-    district: '守失市',
+    district: '守矢市',
     members: ['truyiyg'],
   },
   {
-    district: '坂本町',
+    district: '坂本市',
     members: ['MMeteorM', 'zzz_goerge'],
   },
   {
@@ -279,6 +287,8 @@ export const CURRENT_OFFICES = [
   { role: '副府長', holder: '空缺' },
   { role: '斯和市長', holder: 'Gameagate636934' },
   { role: '八千代市長', holder: '_phantomXX_' },
+  { role: '守矢市長', holder: 'KudoCloun' },
+  { role: '坂本市長', holder: 'MMeteorM' },
   { role: '新川町長', holder: 'hihihhh668' },
   { role: '神宮寺町長', holder: '.Yan080714' },
   { role: '三河市長', holder: 'Wujimjin' },
@@ -293,7 +303,7 @@ export const SEAT_ALLOCATIONS = [
 ];
 
 export const ADDRESS_REGULATIONS: string[] = [
-  '目前執行範圍為縣內所有「市」。',
+  '目前執行範圍為府內所有「市」。',
   '規劃方式：根據主要道路劃分街區。將街區用數字進行編號。依照街區內建築物，從十二點鐘方向開始為 1，以順時針方式進行排列數字。若遇新建物，則從最後一個數字開始接下去。如遇大量建物產生，市長得以重新劃分。',
   '禁止自行添加門牌，違者政府（一級/二級）有權拆除。',
   '非「市」的二級行政區可自行訂定住址規則。',
@@ -344,7 +354,7 @@ export const SHOPS_DIRECTORY: ShopEntry[] = [
     type: 'player',
     locations: [{ coords: '-1964 65 2743' }],
     description:
-      '斯和府都更時第二個建築（第一個為倉庫），物品隨機不定，目前賣頭顱 or 生怪蛋。',
+      '斯和府都更時第二個建築（第一個為倉庫），物品隨機不定，目前賣頭顱或生怪蛋。',
   },
   {
     id: 'fries-shop',
@@ -400,7 +410,7 @@ export const SHOPS_DIRECTORY: ShopEntry[] = [
     type: 'player',
     locations: [{ coords: '-2275 72 2744' }],
     manager: 'Game & 餅乾',
-    description: '販售一些雜貨(如價值 1 億的縣旗)。',
+    description: '販售一些雜貨(如價值 1 億的府旗)。',
   },
   {
     id: 'tianxi-yalu',
@@ -425,5 +435,51 @@ export const SHOPS_DIRECTORY: ShopEntry[] = [
     locations: [{ coords: '-2195 80 2730' }],
     manager: 'QAQ0426',
     description: '提供數個品種的六角恐龍。',
+  },
+];
+
+export interface MinistryItem {
+  id: string;
+  name: string;
+  minister: string;
+  responsibility: string;
+}
+
+export const SIX_MINISTRIES: MinistryItem[] = [
+  {
+    id: 'libu-civil',
+    name: '吏部',
+    minister: '空缺',
+    responsibility: '負責官員間的協調、協助處理糾紛',
+  },
+  {
+    id: 'hubu',
+    name: '戶部',
+    minister: 'game',
+    responsibility: '負責清查與調查戶口、稅務財政',
+  },
+  {
+    id: 'libu-rites',
+    name: '禮部',
+    minister: 'Wujimjin',
+    responsibility: '負責對外事務、辦理活動',
+  },
+  {
+    id: 'gongbu',
+    name: '工部',
+    minister: 'Snowy_sakura',
+    responsibility: '負責府內重要工程、公共建設',
+  },
+  {
+    id: 'xingbu',
+    name: '刑部',
+    minister: '空缺',
+    responsibility: '空缺',
+  },
+  {
+    id: 'bingbu',
+    name: '兵部',
+    minister: 'Snowy_sakura',
+    responsibility: '空缺',
   },
 ];

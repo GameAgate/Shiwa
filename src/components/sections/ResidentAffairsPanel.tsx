@@ -6,6 +6,7 @@ import {
   HOUSEHOLD_REGISTRATIONS,
   POPULATION_METRICS,
   SEAT_ALLOCATIONS,
+  SIX_MINISTRIES,
   UNREGISTERED_RESIDENTS,
 } from '../../data/prefectureData';
 
@@ -109,7 +110,7 @@ export function ResidentAffairsPanel({ activeSubId }: ResidentAffairsPanelProps)
       <div>
         <div className="mb-4 flex items-center justify-between border-b border-indigo-300/15 pb-3">
           <h3 className="font-display text-xl font-semibold tracking-wider text-white">
-            斯和縣戶籍登記
+            斯和府戶籍登記
           </h3>
           <span className="text-xs text-slate-400 tabular-nums">
             共 {HOUSEHOLD_REGISTRATIONS.length} 個行政區
@@ -208,6 +209,51 @@ export function ResidentAffairsPanel({ activeSubId }: ResidentAffairsPanelProps)
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Six Ministries (Snowy_sakura Administration) */}
+      <div className="rounded-xl border border-indigo-300/16 bg-[#060919]/80 p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-indigo-300/12 pb-3">
+          <h3 className="font-display text-lg font-semibold tracking-wider text-white">
+            六部（Snowy_sakura 上任後新制）
+          </h3>
+          <span className="text-xs text-slate-400">共 {SIX_MINISTRIES.length} 部</span>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SIX_MINISTRIES.map((ministry) => {
+            const isMinisterVacant = ministry.minister === '空缺';
+            const isDutyVacant = ministry.responsibility === '空缺';
+            return (
+              <div
+                key={ministry.id}
+                className="flex flex-col justify-between rounded-lg border border-indigo-300/14 bg-[#050816]/75 p-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 border-b border-indigo-300/10 pb-2.5">
+                    <h4 className="font-display text-base font-semibold tracking-wider text-blue-200">
+                      {ministry.name}
+                    </h4>
+                    <span
+                      className={`text-sm font-medium ${
+                        isMinisterVacant ? 'text-slate-500' : 'text-indigo-100'
+                      }`}
+                    >
+                      {ministry.minister}
+                    </span>
+                  </div>
+                  <p
+                    className={`mt-3 text-xs leading-relaxed ${
+                      isDutyVacant ? 'text-slate-500' : 'text-slate-300/90'
+                    }`}
+                  >
+                    {isDutyVacant ? '職掌暫缺' : ministry.responsibility}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

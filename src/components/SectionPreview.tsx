@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Building2, Compass, Landmark, Users } from 'lucide-react';
-import { FLAG_IMAGE_URL, PORTAL_ENTRIES, PortalEntry, PortalSectionId } from '../types/portal';
+import { CorePortalEntry, FLAG_IMAGE_URL, PORTAL_ENTRIES } from '../types/portal';
 import { CommercialPanel } from './sections/CommercialPanel';
 import { HistoryPanel } from './sections/HistoryPanel';
 import { ResidentAffairsPanel } from './sections/ResidentAffairsPanel';
 import { UrbanPlanningPanel } from './sections/UrbanPlanningPanel';
 
 interface SectionPreviewProps {
-  sectionId: Exclude<PortalSectionId, 'home'>;
+  sectionId: CorePortalEntry['id'];
   onBackHome: () => void;
-  onSwitchSection: (id: Exclude<PortalSectionId, 'home'>) => void;
+  onSwitchSection: (id: CorePortalEntry['id']) => void;
 }
 
-const SECTION_ICONS: Record<Exclude<PortalSectionId, 'home'>, typeof Compass> = {
+const SECTION_ICONS: Record<CorePortalEntry['id'], typeof Compass> = {
   'urban-planning': Compass,
   history: Landmark,
   'resident-affairs': Users,
@@ -24,7 +24,7 @@ export function SectionPreview({
   onBackHome,
   onSwitchSection,
 }: SectionPreviewProps) {
-  const entry: PortalEntry =
+  const entry: CorePortalEntry =
     PORTAL_ENTRIES.find((item) => item.id === sectionId) ?? PORTAL_ENTRIES[0];
   const [selectedSubId, setSelectedSubId] = useState<string>(entry.subSections[0].id);
   const [flagBroken, setFlagBroken] = useState(false);
@@ -35,7 +35,11 @@ export function SectionPreview({
   const Icon = SECTION_ICONS[entry.id];
 
   const gridColsClass =
-    entry.subSections.length === 4 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' : 'grid-cols-1 sm:grid-cols-2';
+    entry.subSections.length === 4
+      ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+      : entry.subSections.length === 3
+      ? 'grid-cols-1 sm:grid-cols-3'
+      : 'grid-cols-1 sm:grid-cols-2';
 
   const renderSectionBody = () => {
     switch (entry.id) {

@@ -8,6 +8,7 @@ interface CommercialPanelProps {
 
 interface ApplicationReceipt {
   companyName: string;
+  applicantId: string;
   isLegalCompany: boolean;
   coordinates: string;
   products: string;
@@ -21,6 +22,7 @@ export function CommercialPanel({ activeSubId }: CommercialPanelProps) {
 
   // Business Application Form State
   const [companyName, setCompanyName] = useState('');
+  const [applicantId, setApplicantId] = useState('');
   const [isLegalCompany, setIsLegalCompany] = useState(false);
   const [coordinates, setCoordinates] = useState('');
   const [products, setProducts] = useState('');
@@ -50,14 +52,15 @@ export function CommercialPanel({ activeSubId }: CommercialPanelProps) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!companyName.trim() || !coordinates.trim() || !products.trim()) {
-      setFormError('請完整填寫公司名稱、設店座標與販賣內容。');
+    if (!companyName.trim() || !applicantId.trim() || !coordinates.trim() || !products.trim()) {
+      setFormError('請完整填寫公司名稱、申請人遊戲 ID、設店座標與販賣內容。');
       return;
     }
     setFormError(null);
     setCopied(false);
     setReceipt({
       companyName: companyName.trim(),
+      applicantId: applicantId.trim(),
       isLegalCompany,
       coordinates: coordinates.trim(),
       products: products.trim(),
@@ -70,6 +73,7 @@ export function CommercialPanel({ activeSubId }: CommercialPanelProps) {
     [
       '【斯和府 商業登記開業申請清單】',
       `公司名稱：${data.companyName}`,
+      `申請人遊戲 ID：${data.applicantId}`,
       `是否為合法申請之公司：${data.isLegalCompany ? '是' : '否'}`,
       `設店座標：${data.coordinates}`,
       `販賣內容：${data.products}`,
@@ -106,7 +110,7 @@ export function CommercialPanel({ activeSubId }: CommercialPanelProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div>
               <label
                 htmlFor="company-name"
@@ -121,6 +125,24 @@ export function CommercialPanel({ activeSubId }: CommercialPanelProps) {
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder="例如：星穹商行"
+                className="mt-2 w-full rounded-lg border border-indigo-300/20 bg-[#04060E] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-400/60 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="applicant-id"
+                className="block text-sm font-medium text-indigo-100"
+              >
+                申請人遊戲 ID
+              </label>
+              <input
+                id="applicant-id"
+                type="text"
+                required
+                value={applicantId}
+                onChange={(e) => setApplicantId(e.target.value)}
+                placeholder="例如：Gameagate636934"
                 className="mt-2 w-full rounded-lg border border-indigo-300/20 bg-[#04060E] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-400/60 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
               />
             </div>
@@ -239,6 +261,10 @@ export function CommercialPanel({ activeSubId }: CommercialPanelProps) {
                 <dd className="mt-1 font-medium text-white">{receipt.companyName}</dd>
               </div>
               <div className="rounded-lg border border-indigo-300/12 bg-[#04060E]/65 px-4 py-3">
+                <dt className="text-xs text-slate-400">申請人遊戲 ID</dt>
+                <dd className="mt-1 font-medium text-white">{receipt.applicantId}</dd>
+              </div>
+              <div className="rounded-lg border border-indigo-300/12 bg-[#04060E]/65 px-4 py-3">
                 <dt className="text-xs text-slate-400">是否為合法申請之公司</dt>
                 <dd className="mt-1 font-medium text-white">
                   {receipt.isLegalCompany ? '是' : '否'}
@@ -250,7 +276,7 @@ export function CommercialPanel({ activeSubId }: CommercialPanelProps) {
                   {receipt.coordinates}
                 </dd>
               </div>
-              <div className="rounded-lg border border-indigo-300/12 bg-[#04060E]/65 px-4 py-3">
+              <div className="rounded-lg border border-indigo-300/12 bg-[#04060E]/65 px-4 py-3 sm:col-span-2">
                 <dt className="text-xs text-slate-400">是否申請府開業補助 10 萬維幣</dt>
                 <dd className="mt-1 font-medium text-white">
                   {receipt.applySubsidy ? '是（申請補助 10 萬維幣）' : '否'}
