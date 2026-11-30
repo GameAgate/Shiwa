@@ -19,8 +19,8 @@ export function TopNav({ activeSection, onNavigate, onToggleBulletin }: TopNavPr
           斯和府
         </button>
 
-        {/* Zone 2: 5 concise single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-7" aria-label="主導覽">
+        {/* Zone 2: concise single-line text navigation links */}
+        <nav className="hidden md:flex items-center gap-5" aria-label="主導覽">
           {PORTAL_ENTRIES.map((entry) => {
             const isActive = activeSection === entry.id;
             return (
@@ -45,6 +45,22 @@ export function TopNav({ activeSection, onNavigate, onToggleBulletin }: TopNavPr
           })}
           <button
             type="button"
+            onClick={() => onNavigate('transport')}
+            className={`relative py-2 text-sm font-medium tracking-wider transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 rounded-sm ${
+              activeSection === 'transport'
+                ? 'text-blue-200'
+                : 'text-slate-300/80 hover:text-indigo-100'
+            }`}
+          >
+            交通
+            <span
+              className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 transition-transform duration-200 origin-center ${
+                activeSection === 'transport' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+              }`}
+            />
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('resident-rules')}
             className={`relative py-2 text-sm font-medium tracking-wider transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 rounded-sm ${
               activeSection === 'resident-rules'
@@ -56,6 +72,22 @@ export function TopNav({ activeSection, onNavigate, onToggleBulletin }: TopNavPr
             <span
               className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 transition-transform duration-200 origin-center ${
                 activeSection === 'resident-rules' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+              }`}
+            />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('entertainment')}
+            className={`relative py-2 text-sm font-medium tracking-wider transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 rounded-sm ${
+              activeSection === 'entertainment'
+                ? 'text-blue-200'
+                : 'text-slate-300/80 hover:text-indigo-100'
+            }`}
+          >
+            娛樂區
+            <span
+              className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 transition-transform duration-200 origin-center ${
+                activeSection === 'entertainment' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
               }`}
             />
           </button>

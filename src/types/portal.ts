@@ -5,7 +5,9 @@ export type PortalSectionId =
   | 'resident-affairs'
   | 'commercial-registration'
   | 'resident-rules'
-  | 'prefecture-anthem';
+  | 'prefecture-anthem'
+  | 'entertainment'
+  | 'transport';
 
 export interface SubSectionItem {
   id: string;
@@ -87,10 +89,10 @@ export const PORTAL_ENTRIES: CorePortalEntry[] = [
     id: 'resident-affairs',
     title: '居民事務',
     englishTitle: 'Resident Affairs',
-    summary: '成員查看、居民住處查詢等',
+    summary: '成員查看、居民住處查詢、公款申請等',
     accentHue: 'indigo',
     overviewParagraph:
-      '整合斯和府居民名冊查驗與居住門牌位置查詢，協助府內成員與新進居民快速核對戶籍與住處資訊。',
+      '整合斯和府居民名冊查驗、居住門牌位置查詢與公款建設申請，協助府內成員核對戶籍資訊並提交申請清單。',
     subSections: [
       {
         id: 'member-directory',
@@ -101,6 +103,11 @@ export const PORTAL_ENTRIES: CorePortalEntry[] = [
         id: 'residence-lookup',
         label: '居民住處查詢',
         description: '依成員名稱或分區位置查詢對應住宅座落、門牌與所屬區劃。',
+      },
+      {
+        id: 'mansion-application',
+        label: '公款申請',
+        description: '填寫款項單位、申請項目與金額資料，產生清單供提交府知事審核。',
       },
     ],
   },

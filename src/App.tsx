@@ -8,19 +8,26 @@ import {
   ArrowRight,
   Building2,
   Compass,
+  Gamepad2,
   Landmark,
   Music,
   ScrollText,
+  TrainFront,
   Users,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AuroraBackground } from './components/AuroraBackground';
+import { AuroraMarquee } from './components/AuroraMarquee';
 import { BulletinDrawer } from './components/BulletinDrawer';
+import { EntertainmentPage } from './components/EntertainmentPage';
+import { ImageLightbox } from './components/ImageLightbox';
 import { PrefectureAnthemPage } from './components/PrefectureAnthemPage';
 import { PrefectureEmblem } from './components/PrefectureEmblem';
 import { ResidentRulesPage } from './components/ResidentRulesPage';
 import { SectionPreview } from './components/SectionPreview';
+import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { TopNav } from './components/TopNav';
+import { TransportPage } from './components/TransportPage';
 import {
   CorePortalEntry,
   FLAG_IMAGE_URL,
@@ -46,6 +53,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<PortalSectionId>('home');
   const [bulletinOpen, setBulletinOpen] = useState(false);
   const [flagError, setFlagError] = useState(false);
+  const [flagZoomOpen, setFlagZoomOpen] = useState(false);
 
   return (
     <div className="relative flex min-h-screen flex-col text-[#EEF2FF]">
@@ -66,14 +74,24 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-6 py-12 md:px-10 md:py-16"
+              className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-6 py-10 md:px-10 md:py-14"
             >
+              {/* Randomized Aurora Marquee */}
+              <div className="mb-8 w-full md:mb-10">
+                <AuroraMarquee />
+              </div>
+
               {/* Ceremonial Hero Header with Flanking 斯和府旗 */}
               <div className="flex w-full items-center justify-center gap-10 lg:gap-16">
                 {/* Left Decorative 斯和府旗 (Desktop) */}
                 <div className="hidden md:flex flex-col items-center shrink-0">
-                  <div className="aurora-glass-card rounded-xl border border-indigo-300/20 p-3 shadow-[0_16px_48px_rgba(37,99,235,0.20)]">
-                    {!flagError ? (
+                  {!flagError ? (
+                    <button
+                      type="button"
+                      onClick={() => setFlagZoomOpen(true)}
+                      aria-label="放大檢視斯和府旗"
+                      className="aurora-glass-card rounded-xl border border-indigo-300/20 p-3 shadow-[0_16px_48px_rgba(37,99,235,0.20)] transition-colors hover:border-blue-400/50 cursor-zoom-in"
+                    >
                       <img
                         src={FLAG_IMAGE_URL}
                         alt="斯和府旗"
@@ -82,10 +100,12 @@ export default function App() {
                         className="h-44 w-auto object-contain"
                         style={{ imageRendering: 'pixelated' }}
                       />
-                    ) : (
+                    </button>
+                  ) : (
+                    <div className="aurora-glass-card rounded-xl border border-indigo-300/20 p-3 shadow-[0_16px_48px_rgba(37,99,235,0.20)]">
                       <PrefectureEmblem className="h-20 w-20" />
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Center Monumental Title */}
@@ -93,7 +113,12 @@ export default function App() {
                   {/* Mobile Flag + Emblem Showcase */}
                   <div className="mb-5 flex items-center gap-4 md:hidden">
                     {!flagError && (
-                      <div className="aurora-glass-card rounded-lg border border-indigo-300/20 p-2 shadow-[0_12px_32px_rgba(37,99,235,0.2)]">
+                      <button
+                        type="button"
+                        onClick={() => setFlagZoomOpen(true)}
+                        aria-label="放大檢視斯和府旗"
+                        className="aurora-glass-card rounded-lg border border-indigo-300/20 p-2 shadow-[0_12px_32px_rgba(37,99,235,0.2)] cursor-zoom-in"
+                      >
                         <img
                           src={FLAG_IMAGE_URL}
                           alt="斯和府旗"
@@ -102,7 +127,7 @@ export default function App() {
                           className="h-20 w-auto object-contain"
                           style={{ imageRendering: 'pixelated' }}
                         />
-                      </div>
+                      </button>
                     )}
                     <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-300/20 bg-[#070B19]/75 shadow-[0_0_36px_rgba(79,70,229,0.25)]">
                       <PrefectureEmblem className="h-11 w-11" />
@@ -137,8 +162,13 @@ export default function App() {
 
                 {/* Right Decorative 斯和府旗 (Desktop) */}
                 <div className="hidden md:flex flex-col items-center shrink-0">
-                  <div className="aurora-glass-card rounded-xl border border-purple-300/20 p-3 shadow-[0_16px_48px_rgba(124,58,237,0.20)]">
-                    {!flagError ? (
+                  {!flagError ? (
+                    <button
+                      type="button"
+                      onClick={() => setFlagZoomOpen(true)}
+                      aria-label="放大檢視斯和府旗"
+                      className="aurora-glass-card rounded-xl border border-purple-300/20 p-3 shadow-[0_16px_48px_rgba(124,58,237,0.20)] transition-colors hover:border-purple-400/50 cursor-zoom-in"
+                    >
                       <img
                         src={FLAG_IMAGE_URL}
                         alt="斯和府旗"
@@ -147,10 +177,12 @@ export default function App() {
                         className="h-44 w-auto object-contain"
                         style={{ imageRendering: 'pixelated' }}
                       />
-                    ) : (
+                    </button>
+                  ) : (
+                    <div className="aurora-glass-card rounded-xl border border-purple-300/20 p-3 shadow-[0_16px_48px_rgba(124,58,237,0.20)]">
                       <PrefectureEmblem className="h-20 w-20" />
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -205,18 +237,46 @@ export default function App() {
                 })}
               </nav>
 
-              {/* Resident Rules & Prefecture Anthem Portal Buttons */}
-              <div className="mt-5 grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+              {/* Transport, Resident Rules, Prefecture Anthem & Entertainment Portal Buttons */}
+              <div className="mt-5 grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('transport')}
+                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-5 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/55 hover:shadow-[0_12px_40px_rgba(56,189,248,0.20)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 cursor-pointer"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-sky-300/25 bg-sky-950/50 text-sky-200 transition-colors group-hover:border-sky-300/55 group-hover:text-white shrink-0">
+                      <TrainFront className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <div className="font-display text-lg font-bold tracking-[0.14em] text-white group-hover:text-sky-100">
+                        交通
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-300/80">
+                        斯和地鐵圖、車站列表圖、服鐵圖
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 self-end text-xs font-medium text-sky-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-blue-200 whitespace-nowrap shrink-0">
+                    <span>進入</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => setActiveSection('resident-rules')}
-                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-6 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400/55 hover:shadow-[0_12px_40px_rgba(124,58,237,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:flex-row sm:items-center cursor-pointer"
+                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-5 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400/55 hover:shadow-[0_12px_40px_rgba(124,58,237,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 cursor-pointer"
                 >
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                   />
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3.5">
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-purple-300/25 bg-purple-950/50 text-purple-200 transition-colors group-hover:border-purple-300/55 group-hover:text-white shrink-0">
                       <ScrollText className="h-4 w-4" aria-hidden="true" />
                     </span>
@@ -225,11 +285,11 @@ export default function App() {
                         居民守則
                       </div>
                       <p className="mt-0.5 text-xs text-slate-300/80">
-                        斯和縣居民入住守則、公會保障與自治條例
+                        入住守則、公會保障與自治條例
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-blue-200 whitespace-nowrap shrink-0">
+                  <span className="inline-flex items-center gap-1.5 self-end text-xs font-medium text-purple-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-blue-200 whitespace-nowrap shrink-0">
                     <span>進入</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
@@ -238,13 +298,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveSection('prefecture-anthem')}
-                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-6 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/55 hover:shadow-[0_12px_40px_rgba(37,99,235,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:flex-row sm:items-center cursor-pointer"
+                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-5 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/55 hover:shadow-[0_12px_40px_rgba(37,99,235,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 cursor-pointer"
                 >
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                   />
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3.5">
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-300/25 bg-blue-950/50 text-blue-200 transition-colors group-hover:border-blue-300/55 group-hover:text-white shrink-0">
                       <Music className="h-4 w-4" aria-hidden="true" />
                     </span>
@@ -257,12 +317,54 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-purple-200 whitespace-nowrap shrink-0">
+                  <span className="inline-flex items-center gap-1.5 self-end text-xs font-medium text-blue-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-purple-200 whitespace-nowrap shrink-0">
+                    <span>進入</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('entertainment')}
+                  className="group aurora-glass-card relative flex min-h-[80px] w-full flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl border border-indigo-300/20 px-5 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400/55 hover:shadow-[0_12px_40px_rgba(99,102,241,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 cursor-pointer"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-indigo-300/25 bg-indigo-950/50 text-indigo-200 transition-colors group-hover:border-indigo-300/55 group-hover:text-white shrink-0">
+                      <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <div className="font-display text-lg font-bold tracking-[0.14em] text-white group-hover:text-indigo-100">
+                        娛樂區
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-300/80">
+                        觀光護照集章、小測驗與統計
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 self-end text-xs font-medium text-indigo-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-purple-200 whitespace-nowrap shrink-0">
                     <span>進入</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </button>
               </div>
+
+              {/* Homepage Image Showcase Gallery */}
+              <ShowcaseGallery />
+            </motion.div>
+          ) : activeSection === 'transport' ? (
+            <motion.div
+              key="transport"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full"
+            >
+              <TransportPage onBackHome={() => setActiveSection('home')} />
             </motion.div>
           ) : activeSection === 'resident-rules' ? (
             <motion.div
@@ -285,6 +387,17 @@ export default function App() {
               className="w-full"
             >
               <PrefectureAnthemPage onBackHome={() => setActiveSection('home')} />
+            </motion.div>
+          ) : activeSection === 'entertainment' ? (
+            <motion.div
+              key="entertainment"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full"
+            >
+              <EntertainmentPage onBackHome={() => setActiveSection('home')} />
             </motion.div>
           ) : (
             <motion.div
@@ -324,6 +437,14 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <button
               type="button"
+              onClick={() => setActiveSection('transport')}
+              className="hover:text-indigo-200 transition-colors cursor-pointer"
+            >
+              交通
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
               onClick={() => setActiveSection('resident-rules')}
               className="hover:text-indigo-200 transition-colors cursor-pointer"
             >
@@ -337,6 +458,14 @@ export default function App() {
             >
               府歌
             </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => setActiveSection('entertainment')}
+              className="hover:text-indigo-200 transition-colors cursor-pointer"
+            >
+              娛樂區
+            </button>
           </div>
         </div>
       </footer>
@@ -345,6 +474,12 @@ export default function App() {
         open={bulletinOpen}
         onClose={() => setBulletinOpen(false)}
         onNavigate={(section) => setActiveSection(section)}
+      />
+
+      <ImageLightbox
+        imageUrl={flagZoomOpen ? FLAG_IMAGE_URL : null}
+        title="斯和府旗"
+        onClose={() => setFlagZoomOpen(false)}
       />
     </div>
   );

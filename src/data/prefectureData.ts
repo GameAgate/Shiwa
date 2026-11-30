@@ -447,39 +447,136 @@ export interface MinistryItem {
 
 export const SIX_MINISTRIES: MinistryItem[] = [
   {
-    id: 'libu-civil',
-    name: '吏部',
-    minister: '空缺',
-    responsibility: '負責官員間的協調、協助處理糾紛',
-  },
-  {
     id: 'hubu',
-    name: '戶部',
-    minister: 'game',
+    name: '戶部尚書',
+    minister: 'Gameagate636934',
     responsibility: '負責清查與調查戶口、稅務財政',
   },
   {
     id: 'libu-rites',
-    name: '禮部',
-    minister: 'Wujimjin',
+    name: '禮部尚書',
+    minister: 'wujimjin',
     responsibility: '負責對外事務、辦理活動',
   },
   {
-    id: 'gongbu',
-    name: '工部',
-    minister: 'Snowy_sakura',
-    responsibility: '負責府內重要工程、公共建設',
+    id: 'mishujian',
+    name: '秘書監',
+    minister: 'MMeteorM',
+    responsibility: '',
   },
   {
-    id: 'xingbu',
-    name: '刑部',
-    minister: '空缺',
-    responsibility: '空缺',
+    id: 'libu-civil',
+    name: '吏部尚書',
+    minister: 'Snowy_sakura',
+    responsibility: '負責官員間的協調、協助處理糾紛',
   },
   {
     id: 'bingbu',
-    name: '兵部',
+    name: '兵部尚書',
     minister: 'Snowy_sakura',
-    responsibility: '空缺',
+    responsibility: '',
+  },
+  {
+    id: 'xingbu',
+    name: '刑部尚書',
+    minister: 'Snowy_sakura',
+    responsibility: '',
+  },
+  {
+    id: 'gongbu',
+    name: '工部尚書',
+    minister: 'Snowy_sakura',
+    responsibility: '負責府內重要工程、公共建設',
+  },
+];
+
+export const TRANSPORT_MAPS: MapRegionItem[] = [
+  {
+    id: 'shiwa-metro',
+    label: '斯和地鐵圖',
+    subtitle: '地鐵路網',
+    imageUrl: './assets/aistudio/_____5b3778ea.png',
+    alt: '斯和地鐵路網圖',
+    description: '收錄斯和地鐵各條路線、轉乘站點與纜車支線配置。',
+  },
+  {
+    id: 'station-list',
+    label: '車站列表圖',
+    subtitle: '各線車站總表',
+    imageUrl: './assets/aistudio/_____abf40f34.png',
+    alt: '斯和地鐵車站列表圖',
+    description: '詳列斯岡線、三河線、斯和線與橫貫線各站屬性與所屬行政區。',
+  },
+  {
+    id: 'server-railway',
+    label: '服鐵圖',
+    subtitle: 'credit: 製圖者 湯瑪斯',
+    imageUrl: './assets/aistudio/____33b0454c.png',
+    alt: '伺服器鐵道路網圖（製圖者：湯瑪斯）',
+    description: 'credit: 製圖者 湯瑪斯。彙整跨區鐵路幹線、支線與聯外轉乘車站。',
+  },
+];
+
+export interface ShowcaseImageItem {
+  id: string;
+  title: string;
+  src: string;
+}
+
+export const SHOWCASE_GALLERY: ShowcaseImageItem[] = [
+  {
+    id: 'showcase-library',
+    title: '斯和府聽',
+    src: './assets/aistudio/14f2dbb7-6c7f-4e73-9510-f7aa28cbe100_415ed722.jpg',
+  },
+  {
+    id: 'showcase-bridge-manor',
+    title: '坂本黃金町',
+    src: './assets/aistudio/2026-11-04_23.02.36_8db1cef7.png',
+  },
+  {
+    id: 'showcase-shiwa-aerial',
+    title: '斯和市全景',
+    src: './assets/aistudio/image__1__cac090f8.png',
+  },
+  {
+    id: 'showcase-modern-block',
+    title: '坂本現代建築',
+    src: './assets/aistudio/2026-11-16_00.55.51_8976a891.png',
+  },
+  {
+    id: 'showcase-coin-plaza',
+    title: '金融廣場',
+    src: './assets/aistudio/2026-11-17_16.20.29_74d00500.png',
+  },
+  {
+    id: 'showcase-skyline',
+    title: '斯和市',
+    src: './assets/aistudio/2026-09-06_21.41.20_82a08d89.png',
+  },
+  {
+    id: 'showcase-intersection',
+    title: '八千代十字路口',
+    src: './assets/aistudio/2026-11-16_00.39.52_ab119467.png',
+  },
+  {
+    id: 'showcase-brick-manor',
+    title: 'OMG的家',
+    src: './assets/aistudio/2026-11-16_00.50.14_ed32ebcb.png',
+  },
+  {
+    id: 'showcase-mikawa-keep',
+    title: '三河天守閣',
+    src: './assets/aistudio/2026-11-16_00.37.58_5ce4a18e.png',
+  },
+  {
+    id: 'showcase-central-square',
+    title: '斯和港',
+    src: './assets/aistudio/2026-09-01_00.25.41_d92607a4.png',
+  },
+  {
+    id: 'showcase-fleet-harbor',
+    title: '羅馬號',
+    src: './assets/aistudio/2026-11-16_22.38.59_d1d8c95e.png',
   },
 ];

@@ -5,6 +5,7 @@ import { CommercialPanel } from './sections/CommercialPanel';
 import { HistoryPanel } from './sections/HistoryPanel';
 import { ResidentAffairsPanel } from './sections/ResidentAffairsPanel';
 import { UrbanPlanningPanel } from './sections/UrbanPlanningPanel';
+import { ImageLightbox } from './ImageLightbox';
 
 interface SectionPreviewProps {
   sectionId: CorePortalEntry['id'];
@@ -28,6 +29,7 @@ export function SectionPreview({
     PORTAL_ENTRIES.find((item) => item.id === sectionId) ?? PORTAL_ENTRIES[0];
   const [selectedSubId, setSelectedSubId] = useState<string>(entry.subSections[0].id);
   const [flagBroken, setFlagBroken] = useState(false);
+  const [flagZoomOpen, setFlagZoomOpen] = useState(false);
 
   const activeSubSection =
     entry.subSections.find((item) => item.id === selectedSubId) ?? entry.subSections[0];
@@ -102,7 +104,12 @@ export function SectionPreview({
         <div className="flex flex-col gap-6 border-b border-indigo-300/15 pb-7 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-5">
             {!flagBroken && (
-              <div className="hidden sm:flex shrink-0 items-center justify-center rounded-lg border border-indigo-300/20 bg-[#060917]/85 p-2 shadow-[0_0_24px_rgba(99,102,241,0.22)]">
+              <button
+                type="button"
+                onClick={() => setFlagZoomOpen(true)}
+                aria-label="放大檢視斯和府旗"
+                className="hidden sm:flex shrink-0 items-center justify-center rounded-lg border border-indigo-300/20 bg-[#060917]/85 p-2 shadow-[0_0_24px_rgba(99,102,241,0.22)] transition-colors hover:border-blue-400/50 cursor-zoom-in"
+              >
                 <img
                   src={FLAG_IMAGE_URL}
                   alt="斯和府旗"
@@ -111,7 +118,7 @@ export function SectionPreview({
                   className="h-16 w-auto object-contain"
                   style={{ imageRendering: 'pixelated' }}
                 />
-              </div>
+              </button>
             )}
 
             <div>
@@ -171,6 +178,12 @@ export function SectionPreview({
         {/* Dedicated Domain Content Panel */}
         {renderSectionBody()}
       </div>
+
+      <ImageLightbox
+        imageUrl={flagZoomOpen ? FLAG_IMAGE_URL : null}
+        title="斯和府旗"
+        onClose={() => setFlagZoomOpen(false)}
+      />
     </section>
   );
 }
