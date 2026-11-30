@@ -1,0 +1,6 @@
+{
+  "name": "斯和府",
+  "description": "斯和府官方政務與城市典章入口網站，整合都市規劃、府史典藏、居民事務與商業登記服務。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
