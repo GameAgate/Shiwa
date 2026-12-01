@@ -7,7 +7,8 @@ export type PortalSectionId =
   | 'resident-rules'
   | 'prefecture-anthem'
   | 'entertainment'
-  | 'transport';
+  | 'transport'
+  | 'election';
 
 export interface SubSectionItem {
   id: string;
@@ -26,6 +27,7 @@ export interface CorePortalEntry {
 }
 
 export const FLAG_IMAGE_URL = './assets/aistudio/image_41adf76b.png';
+export const SEAL_IMAGE_URL = './assets/aistudio/_______1_-removebg-preview_09440ce4.png';
 
 export const PORTAL_ENTRIES: CorePortalEntry[] = [
   {
@@ -63,10 +65,10 @@ export const PORTAL_ENTRIES: CorePortalEntry[] = [
     id: 'history',
     title: '府史',
     englishTitle: 'Prefecture History',
-    summary: '歷任官員、縣府歷史等',
+    summary: '歷任官員、縣府歷史、歷史選舉、畫大餅專區等',
     accentHue: 'violet',
     overviewParagraph:
-      '記錄斯和府自建立以來的治理沿革、行政體制演變與歷任執政官員名錄典藏。',
+      '記錄斯和府自建立以來的治理沿革、行政體制演變、歷任執政官員名錄典藏及首長政見承諾檢核。',
     subSections: [
       {
         id: 'former-officials',
@@ -82,6 +84,11 @@ export const PORTAL_ENTRIES: CorePortalEntry[] = [
         id: 'historical-elections',
         label: '歷史選舉',
         description: '查閱歷屆斯和縣長一級首長選舉得票比例紀錄。',
+      },
+      {
+        id: 'promise-tracker',
+        label: '畫大餅專區',
+        description: '盤點各首長任內或參選所承諾項目之實際達成與推進紀錄。',
       },
     ],
   },

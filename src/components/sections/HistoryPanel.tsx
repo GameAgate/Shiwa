@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { OFFICIALS_HISTORY } from '../../data/prefectureData';
 import { HISTORICAL_ELECTIONS, HISTORY_TIMELINE } from '../../data/recordsData';
+import { PromiseTrackerPanel } from './PromiseTrackerPanel';
 
 interface HistoryPanelProps {
   activeSubId: string;
@@ -176,6 +177,10 @@ export function HistoryPanel({ activeSubId }: HistoryPanelProps) {
         </div>
       </div>
     );
+  }
+
+  if (activeSubId === 'promise-tracker') {
+    return <PromiseTrackerPanel />;
   }
 
   return (

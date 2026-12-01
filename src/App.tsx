@@ -14,11 +14,13 @@ import {
   ScrollText,
   TrainFront,
   Users,
+  Vote,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AuroraBackground } from './components/AuroraBackground';
 import { AuroraMarquee } from './components/AuroraMarquee';
 import { BulletinDrawer } from './components/BulletinDrawer';
+import { ElectionPage } from './components/ElectionPage';
 import { EntertainmentPage } from './components/EntertainmentPage';
 import { ImageLightbox } from './components/ImageLightbox';
 import { PrefectureAnthemPage } from './components/PrefectureAnthemPage';
@@ -33,6 +35,7 @@ import {
   FLAG_IMAGE_URL,
   PORTAL_ENTRIES,
   PortalSectionId,
+  SEAL_IMAGE_URL,
 } from './types/portal';
 
 const PORTAL_ICONS: Record<CorePortalEntry['id'], typeof Compass> = {
@@ -53,7 +56,11 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<PortalSectionId>('home');
   const [bulletinOpen, setBulletinOpen] = useState(false);
   const [flagError, setFlagError] = useState(false);
-  const [flagZoomOpen, setFlagZoomOpen] = useState(false);
+  const [sealError, setSealError] = useState(false);
+  const [heroZoomItem, setHeroZoomItem] = useState<{
+    url: string;
+    title: string;
+  } | null>(null);
 
   return (
     <div className="relative flex min-h-screen flex-col text-[#EEF2FF]">
@@ -88,7 +95,9 @@ export default function App() {
                   {!flagError ? (
                     <button
                       type="button"
-                      onClick={() => setFlagZoomOpen(true)}
+                      onClick={() =>
+                        setHeroZoomItem({ url: FLAG_IMAGE_URL, title: '斯和府旗' })
+                      }
                       aria-label="放大檢視斯和府旗"
                       className="aurora-glass-card rounded-xl border border-indigo-300/20 p-3 shadow-[0_16px_48px_rgba(37,99,235,0.20)] transition-colors hover:border-blue-400/50 cursor-zoom-in"
                     >
@@ -110,12 +119,14 @@ export default function App() {
 
                 {/* Center Monumental Title */}
                 <div className="flex flex-col items-center text-center">
-                  {/* Mobile Flag + Emblem Showcase */}
+                  {/* Mobile Flag + 斯和府徽 Showcase */}
                   <div className="mb-5 flex items-center gap-4 md:hidden">
                     {!flagError && (
                       <button
                         type="button"
-                        onClick={() => setFlagZoomOpen(true)}
+                        onClick={() =>
+                          setHeroZoomItem({ url: FLAG_IMAGE_URL, title: '斯和府旗' })
+                        }
                         aria-label="放大檢視斯和府旗"
                         className="aurora-glass-card rounded-lg border border-indigo-300/20 p-2 shadow-[0_12px_32px_rgba(37,99,235,0.2)] cursor-zoom-in"
                       >
@@ -129,15 +140,53 @@ export default function App() {
                         />
                       </button>
                     )}
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-300/20 bg-[#070B19]/75 shadow-[0_0_36px_rgba(79,70,229,0.25)]">
-                      <PrefectureEmblem className="h-11 w-11" />
-                    </div>
+                    {!sealError ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setHeroZoomItem({ url: SEAL_IMAGE_URL, title: '斯和府徽' })
+                        }
+                        aria-label="放大檢視斯和府徽"
+                        className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-indigo-200/45 bg-[#EEF2FF]/95 shadow-[0_0_36px_rgba(79,70,229,0.28)] transition-colors hover:border-blue-300 cursor-zoom-in"
+                      >
+                        <img
+                          src={SEAL_IMAGE_URL}
+                          alt="斯和府徽"
+                          referrerPolicy="no-referrer"
+                          onError={() => setSealError(true)}
+                          className="h-full w-full scale-[3] object-contain"
+                        />
+                      </button>
+                    ) : (
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-300/20 bg-[#070B19]/75 shadow-[0_0_36px_rgba(79,70,229,0.25)]">
+                        <PrefectureEmblem className="h-11 w-11" />
+                      </div>
+                    )}
                   </div>
 
-                  {/* Desktop Emblem */}
-                  <div className="mb-6 hidden h-16 w-16 items-center justify-center rounded-2xl border border-indigo-300/20 bg-[#070B19]/75 shadow-[0_0_36px_rgba(79,70,229,0.25)] md:flex">
-                    <PrefectureEmblem className="h-11 w-11" />
-                  </div>
+                  {/* Desktop 斯和府徽 */}
+                  {!sealError ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setHeroZoomItem({ url: SEAL_IMAGE_URL, title: '斯和府徽' })
+                      }
+                      aria-label="放大檢視斯和府徽"
+                      className="mb-6 hidden h-40 w-40 items-center justify-center overflow-hidden rounded-full border border-indigo-200/45 bg-[#EEF2FF]/95 shadow-[0_0_48px_rgba(99,102,241,0.32)] transition-transform duration-200 hover:scale-105 hover:border-blue-300 md:flex cursor-zoom-in"
+                    >
+                      <img
+                        src={SEAL_IMAGE_URL}
+                        alt="斯和府徽"
+                        referrerPolicy="no-referrer"
+                        onError={() => setSealError(true)}
+                        className="h-full w-full scale-[3] object-contain"
+                      />
+                    </button>
+                  ) : (
+                    <div className="mb-6 hidden h-16 w-16 items-center justify-center rounded-2xl border border-indigo-300/20 bg-[#070B19]/75 shadow-[0_0_36px_rgba(79,70,229,0.25)] md:flex">
+                      <PrefectureEmblem className="h-11 w-11" />
+                    </div>
+                  )}
 
                   <p className="text-xs font-medium tracking-[0.28em] text-blue-200/80">
                     Shiwa Prefecture
@@ -165,7 +214,9 @@ export default function App() {
                   {!flagError ? (
                     <button
                       type="button"
-                      onClick={() => setFlagZoomOpen(true)}
+                      onClick={() =>
+                        setHeroZoomItem({ url: FLAG_IMAGE_URL, title: '斯和府旗' })
+                      }
                       aria-label="放大檢視斯和府旗"
                       className="aurora-glass-card rounded-xl border border-purple-300/20 p-3 shadow-[0_16px_48px_rgba(124,58,237,0.20)] transition-colors hover:border-purple-400/50 cursor-zoom-in"
                     >
@@ -352,6 +403,45 @@ export default function App() {
                 </button>
               </div>
 
+              {/* Election Special Section Banner Card */}
+              <div className="mt-5 w-full">
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('election')}
+                  className="group aurora-glass-card relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-2xl border border-blue-400/30 px-6 py-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/65 hover:shadow-[0_12px_40px_rgba(37,99,235,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 cursor-pointer sm:flex-row sm:items-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-12 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/70 to-transparent opacity-60 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-300/30 bg-blue-950/60 text-blue-200 transition-colors group-hover:border-blue-300/60 group-hover:text-white shrink-0">
+                      <Vote className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-blue-300/90">
+                        <span>準備進行的選舉：第一次中央議員民選</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-slate-300">
+                          1號 Gameagate636934 · 2號 Wujimjin
+                        </span>
+                      </div>
+                      <div className="font-display mt-1 text-xl font-bold tracking-[0.14em] text-white group-hover:text-blue-100">
+                        選舉專區
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-300/85">
+                        查閱中央議員民選參選人經歷、政績、政見與參選宣言
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 self-end text-xs font-medium text-blue-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-purple-200 whitespace-nowrap shrink-0 sm:self-center">
+                    <span>進入選舉專區</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
+              </div>
+
               {/* Homepage Image Showcase Gallery */}
               <ShowcaseGallery />
             </motion.div>
@@ -398,6 +488,17 @@ export default function App() {
               className="w-full"
             >
               <EntertainmentPage onBackHome={() => setActiveSection('home')} />
+            </motion.div>
+          ) : activeSection === 'election' ? (
+            <motion.div
+              key="election"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full"
+            >
+              <ElectionPage onBackHome={() => setActiveSection('home')} />
             </motion.div>
           ) : (
             <motion.div
@@ -466,6 +567,14 @@ export default function App() {
             >
               娛樂區
             </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => setActiveSection('election')}
+              className="hover:text-indigo-200 transition-colors cursor-pointer"
+            >
+              選舉專區
+            </button>
           </div>
         </div>
       </footer>
@@ -477,9 +586,9 @@ export default function App() {
       />
 
       <ImageLightbox
-        imageUrl={flagZoomOpen ? FLAG_IMAGE_URL : null}
-        title="斯和府旗"
-        onClose={() => setFlagZoomOpen(false)}
+        imageUrl={heroZoomItem?.url ?? null}
+        title={heroZoomItem?.title ?? ''}
+        onClose={() => setHeroZoomItem(null)}
       />
     </div>
   );

@@ -1,0 +1,253 @@
+{
+  "lines": [
+    {
+      "id": "R",
+      "name": "紅線 (Line R)",
+      "color": "#D32F2F",
+      "isLoop": false,
+      "stations": [
+        "斯和",
+        "斯和倉庫",
+        "斯和斜塔",
+        "競技場",
+        "西海",
+        "翠湖台",
+        "邊境",
+        "八千代",
+        "八千山",
+        "新八千代",
+        "青野港",
+        "青野"
+      ]
+    },
+    {
+      "id": "BL",
+      "name": "深藍線 (Line BL)",
+      "color": "#1976D2",
+      "isLoop": false,
+      "stations": [
+        "小坂",
+        "水坑",
+        "群玉閣",
+        "沙海",
+        "斯和宮",
+        "斯和鐵塔",
+        "新斯和",
+        "後山",
+        "快樂島"
+      ]
+    },
+    {
+      "id": "LB",
+      "name": "淺藍線 (Line LB)",
+      "color": "#29B6F6",
+      "isLoop": false,
+      "stations": [
+        "斯和",
+        "舊城",
+        "黃金公路",
+        "南斯和",
+        "翠湖台",
+        "守矢",
+        "博物館",
+        "盆地外",
+        "神宮寺",
+        "西特樂",
+        "黃金町",
+        "坂本(前田)"
+      ]
+    },
+    {
+      "id": "O",
+      "name": "橘線支線 (Line O)",
+      "color": "#F57C00",
+      "isLoop": false,
+      "stations": [
+        "三河",
+        "新社區",
+        "南金山",
+        "大草原",
+        "秋宮",
+        "大橋頭",
+      ]
+    },
+    {
+      "id": "O",
+      "name": "橘線主線 (Line O)",
+      "color": "#F57C00",
+      "isLoop": false,
+      "stations": [
+        "守矢",
+        "亞東",
+        "藍眼湖",
+        "大和",
+        "大橋頭",
+        "斯和宮",
+        "斯和",
+        "斯岡",
+      ]
+    },
+    {
+      "id": "LG",
+      "name": "淺綠線 (Line LG)",
+      "color": "#66BB6A",
+      "isLoop": false,
+      "stations": [
+        "南斯和前",
+        "八千代軍港",
+        "千島",
+        "斯和空港第二航廈",
+        "斯和空港第一航廈",
+        "墨魚紀念公園",
+        "八千代",
+        "市役所前",
+        "西宮",
+        "南西宮",
+        "外苑",
+        "新八千代",
+      ]
+    },
+    {
+      "id": "LR",
+      "name": "淺紅線 (Line LR)",
+      "color": "#FF7F7F",
+      "isLoop": false,
+      "stations": [
+        "八千代港",
+        "北部沙丘",
+        "珠洲角",
+        "西宮",
+        "八千代山",
+        "羽前",
+        "斯和空港第一航廈",
+        "新八千代",
+      ]
+    },
+    {
+      "id": "P",
+      "name": "紫線 (Line P)",
+      "color": "#AB47BC",
+      "isLoop": false,
+      "stations": [
+        "北坂",
+        "中木町",
+        "坂本(前田)",
+        "新坂",
+        "島尻(動物園前)"
+      ]
+    },
+    {
+      "id": "CY",
+      "name": "青線 (Line CY)",
+      "color": "#00ACC1",
+      "isLoop": true,
+      "stations": [
+        "天守",
+        "螭吻砦",
+        "真經津湖",
+        "真經櫻城",
+        "不破關",
+        "邊和城",
+        "真田丸"
+      ]
+    },
+    {
+      "id": "G_WEST",
+      "name": "纜車 (不破關線)",
+      "color": "#81C784",
+      "isLoop": false,
+      "stations": [
+        "不破關",
+        "新川",
+        "神宮寺"
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "stations": ["真菁櫻城", "三河"],
+      "type": "out_of_station",
+      "note": "虛線連通站外轉乘（CY線、O線、服鐵 ）"
+    },
+    {
+      "stations": ["不破關"],
+      "type": "in_station",
+      "note": "CY環狀線 與 纜車 轉乘"
+    },
+    {
+      "stations": ["神宮寺"],
+      "type": "in_station",
+      "note": "LB淺藍線 與 纜車 轉乘"
+    },
+    {
+      "stations": ["坂本(前田)"],
+      "type": "in_station",
+      "note": "LB淺藍線、P紫線、服鐵 轉乘"
+    },
+    {
+      "stations": ["秋宮"],
+      "type": "out_of_station",
+      "note": "虛線連通站外轉乘（O橘線支線 ↔ Y黃線）"
+    },
+    {
+      "stations": ["守矢"],
+      "type": "in_station",
+      "note": "LB淺藍線 與 O橘線 轉乘"
+    },
+    {
+      "stations": ["孫橋"],
+      "type": "in_station",
+      "note": "BL深藍線 與 O橘線 轉乘"
+    },
+    {
+      "stations": ["新和鐵塔"],
+      "type": "in_station",
+      "note": "R紅線 與 BL深藍線 轉乘"
+    },
+    {
+      "stations": ["斯和"],
+      "type": "in_station",
+      "note": "R紅線、LB淺藍線、O橘線 轉乘"
+    },
+    {
+      "stations": ["海濱台"],
+      "type": "in_station",
+      "note": "R紅線 與 LB淺藍線 轉乘"
+    },
+    {
+      "stations": ["東斯和"],
+      "type": "in_station",
+      "note": "R紅線 與 LB淺藍線 轉乘"
+    },
+    {
+      "stations": ["八千代"],
+      "type": "in_station",
+      "note": "R紅線、LG淺綠線、服鐵 轉乘"
+    },
+    {
+      "stations": ["八千代港"],
+      "type": "in_station",
+      "note": "LG淺綠線 與 LR淺紅線 轉乘"
+    },
+    {
+      "stations": ["西宮"],
+      "type": "in_station",
+      "note": "LG淺綠線 與 LR淺紅線 轉乘"
+    },
+    {
+      "stations": ["八千代山"],
+      "type": "in_station",
+      "note": "R紅線、LG淺綠線、LR淺紅線 轉乘"
+    },
+    {
+      "stations": ["斯和空港第一航廈"],
+      "type": "in_station",
+      "note": "LG淺綠線 與 LR淺紅線 轉乘"
+    },
+    {
+      "stations": ["新八千代"],
+      "type": "in_station",
+      "note": "R紅線 與 LR淺紅線、服鐵 轉乘"
+    }
+  ]
+}

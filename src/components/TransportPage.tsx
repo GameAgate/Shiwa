@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowLeft, Map, Maximize2, TrainFront } from 'lucide-react';
+import { ArrowLeft, Map, Maximize2, Route, TrainFront } from 'lucide-react';
 import { TRANSPORT_MAPS } from '../data/prefectureData';
 import { FLAG_IMAGE_URL } from '../types/portal';
 import { ImageLightbox } from './ImageLightbox';
+import { MetroRoutePlanner } from './MetroRoutePlanner';
 
 interface TransportPageProps {
   onBackHome: () => void;
@@ -80,9 +81,18 @@ export function TransportPage({ onBackHome }: TransportPageProps) {
           </div>
         </div>
 
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-200/90 md:text-base">
-          斯和府軌道與大眾運輸路網總覽，提供斯和地鐵圖、車站列表圖及服鐵圖查閱與自由縮放檢視。
-        </p>
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-200/90 md:text-base">
+            斯和府軌道與大眾運輸路網總覽，提供斯和地鐵圖、車站列表圖及服鐵圖查閱與自由縮放檢視，並內建斯和地鐵路線規劃系統。
+          </p>
+          <a
+            href="#metro-route-planner"
+            className="inline-flex min-h-[42px] items-center gap-2 self-start rounded-lg border border-blue-400/45 bg-indigo-950/65 px-4 py-2 text-xs font-medium text-blue-100 transition-colors hover:border-blue-300/70 hover:text-white whitespace-nowrap shrink-0"
+          >
+            <Route className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>前往路線規劃系統</span>
+          </a>
+        </div>
 
         {/* Sub-section Heading: 地鐵 */}
         <div className="mt-8">
@@ -201,6 +211,8 @@ export function TransportPage({ onBackHome }: TransportPageProps) {
             </div>
           </div>
         </div>
+
+        <MetroRoutePlanner />
       </div>
 
       <ImageLightbox

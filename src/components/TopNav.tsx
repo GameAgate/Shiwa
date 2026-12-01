@@ -91,6 +91,22 @@ export function TopNav({ activeSection, onNavigate, onToggleBulletin }: TopNavPr
               }`}
             />
           </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('election')}
+            className={`relative py-2 text-sm font-medium tracking-wider transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 rounded-sm ${
+              activeSection === 'election'
+                ? 'text-blue-200'
+                : 'text-slate-300/80 hover:text-indigo-100'
+            }`}
+          >
+            選舉專區
+            <span
+              className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 transition-transform duration-200 origin-center ${
+                activeSection === 'election' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+              }`}
+            />
+          </button>
         </nav>
 
         {/* Zone 3: 1 primary action */}
