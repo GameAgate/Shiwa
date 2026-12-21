@@ -420,17 +420,17 @@ export default function App() {
                     </span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-blue-300/90">
-                        <span>準備進行的選舉：第一次中央議員民選</span>
+                        <span>第二屆斯和府知事（未開票）</span>
                         <span aria-hidden="true">·</span>
                         <span className="text-slate-300">
-                          1號 Gameagate636934 · 2號 Wujimjin
+                          第一次中央議員民選結果已公告
                         </span>
                       </div>
                       <div className="font-display mt-1 text-xl font-bold tracking-[0.14em] text-white group-hover:text-blue-100">
                         選舉專區
                       </div>
                       <p className="mt-0.5 text-xs text-slate-300/85">
-                        查閱中央議員民選參選人經歷、政績、政見與參選宣言
+                        查閱候選人大頭貼、民調結果、開票結果與完整政見內容
                       </p>
                     </div>
                   </div>

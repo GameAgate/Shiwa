@@ -195,7 +195,7 @@ export const OFFICIALS_HISTORY: OfficialOfficeGroup[] = [
 ];
 
 export const POPULATION_METRICS = [
-  { label: '總居民數', value: '44' },
+  { label: '總居民數', value: '46' },
   { label: '已登記府民數', value: '38' },
   { label: '流動人口(居民)', value: '3' },
   { label: '不活躍 (2026.09.18)', value: '14' },
@@ -222,12 +222,10 @@ export const HOUSEHOLD_REGISTRATIONS: DistrictRoster[] = [
       'QAQ0426',
       '.DaPao1231',
       'hjmypy',
-      '.Gameagate5668(副帳)',
       'WB920',
       'WistinMC',
       'REX_ROY',
       'KudoCloun',
-      'Gameagate636934',
       'Subv3rt',
       '.MoldyTick4130',
       'TengWilliam',
@@ -280,6 +278,9 @@ export const UNREGISTERED_RESIDENTS: string[] = [
   'lew',
   '餅乾',
   '英國佬',
+  'YUTIAN',
+  'GameAgate636934',
+  '.Gameagate5668(副帳)',
 ];
 
 export const CURRENT_OFFICES = [

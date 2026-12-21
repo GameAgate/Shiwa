@@ -8,6 +8,8 @@ export interface ElectionCandidate {
   ballotName: string;
   displayName: string;
   constituency: string;
+  party?: string;
+  avatarUrl: string;
   experiences: string[];
   achievements: string[];
   platforms: CandidatePlatformItem[];
@@ -26,34 +28,98 @@ export interface CurrentElectionInfo {
 export interface PollCandidateShare {
   name: string;
   percentage: number;
+  avatarUrl: string;
+  ballotNumber?: number;
+  party?: string;
+  isWinner?: boolean;
 }
 
 export interface InternalPollInfo {
   title: string;
   subtitle: string;
+  note?: string;
   results: PollCandidateShare[];
 }
+
+export interface ElectionResultEntry {
+  ballotNumber: number;
+  name: string;
+  party?: string;
+  avatarUrl: string;
+  percentage?: number;
+  statusLabel: string;
+  isWinner?: boolean;
+}
+
+export interface ElectionOutcomeInfo {
+  title: string;
+  subtitle: string;
+  isTallied: boolean;
+  entries: ElectionResultEntry[];
+}
+
+export const CANDIDATE_AVATARS = {
+  gameagate: './assets/aistudio/Gameagate636934_66fa2114.jpg',
+  snowySakura: './assets/aistudio/snowy_sakura_c96862a1.jpg',
+  velo: './assets/aistudio/Velo_8b75f70d.png',
+  wujimjin: './assets/aistudio/Wujimjin_3f6578b4.png',
+} as const;
 
 export const INTERNAL_POLL: InternalPollInfo = {
   title: '民調結果',
   subtitle: '斯和內參民調',
   results: [
-    { name: 'GameAgate636934', percentage: 83 },
-    { name: 'wujimjin', percentage: 17 },
+    {
+      name: 'GameAgate636934',
+      percentage: 83,
+      avatarUrl: CANDIDATE_AVATARS.gameagate,
+      ballotNumber: 1,
+    },
+    {
+      name: 'wujimjin',
+      percentage: 17,
+      avatarUrl: CANDIDATE_AVATARS.wujimjin,
+      ballotNumber: 2,
+    },
+  ],
+};
+
+export const FIRST_PARLIAMENT_RESULT: ElectionOutcomeInfo = {
+  title: '選舉結果',
+  subtitle: '第一次中央議員民選',
+  isTallied: true,
+  entries: [
+    {
+      ballotNumber: 1,
+      name: 'GameAgate636934',
+      avatarUrl: CANDIDATE_AVATARS.gameagate,
+      percentage: 73.7,
+      statusLabel: '當選',
+      isWinner: true,
+    },
+    {
+      ballotNumber: 2,
+      name: 'Wujimjin',
+      avatarUrl: CANDIDATE_AVATARS.wujimjin,
+      percentage: 26.3,
+      statusLabel: '當選',
+      isWinner: true,
+    },
   ],
 };
 
 export const CURRENT_ELECTION: CurrentElectionInfo = {
   title: '第一次中央議員民選',
-  statusLabel: '準備進行的選舉',
+  statusLabel: '已結束・已開票',
   description:
-    '斯和府首次中央民意代表直選，彙整各號次參選人之經歷、過往建設政績、核心政見與參選宣言，供府民查閱審視。',
+    '斯和府首次中央民意代表直選，彙整各號次參選人之經歷、過往建設政績、核心政見與參選宣言，並公告正式選舉開票結果。',
   candidates: [
     {
       ballotNumber: 1,
       ballotName: 'Gameagate636934',
       displayName: 'Gameagate636934',
       constituency: '斯和',
+      avatarUrl: CANDIDATE_AVATARS.gameagate,
       experiences: [
         '第三、四、五任斯和縣長',
         '數任斯和市長',
@@ -160,6 +226,7 @@ export const CURRENT_ELECTION: CurrentElectionInfo = {
       ballotName: 'Wujimjin',
       displayName: 'wujimjin',
       constituency: '斯和府',
+      avatarUrl: CANDIDATE_AVATARS.wujimjin,
       experiences: ['三河市長'],
       achievements: ['獨自設計及建造三河的所有建築'],
       platforms: [
@@ -184,6 +251,158 @@ export const CURRENT_ELECTION: CurrentElectionInfo = {
       ],
       statementLines: [],
       closingSignature: '我是議員參選人 wujimjin',
+    },
+  ],
+};
+
+export const GOVERNOR_ELECTION_POLL: InternalPollInfo = {
+  title: '民調結果',
+  subtitle: '第二屆斯和府知事',
+  results: [
+    {
+      ballotNumber: 1,
+      name: '蕾娜（Snowy_sakura）',
+      party: '無黨籍',
+      percentage: 20,
+      avatarUrl: CANDIDATE_AVATARS.snowySakura,
+    },
+    {
+      ballotNumber: 2,
+      name: '源菌（wujimjin)',
+      party: '自主黨',
+      percentage: 60,
+      avatarUrl: CANDIDATE_AVATARS.wujimjin,
+    },
+    {
+      ballotNumber: 3,
+      name: 'Velo',
+      party: '自主黨',
+      percentage: 20,
+      avatarUrl: CANDIDATE_AVATARS.velo,
+    },
+  ],
+};
+
+export const GOVERNOR_ELECTION_RESULT: ElectionOutcomeInfo = {
+  title: '開票結果',
+  subtitle: '第二屆斯和府知事',
+  isTallied: false,
+  entries: [
+    {
+      ballotNumber: 1,
+      name: '蕾娜（Snowy_sakura）',
+      party: '無黨籍',
+      avatarUrl: CANDIDATE_AVATARS.snowySakura,
+      statusLabel: '未開票',
+    },
+    {
+      ballotNumber: 2,
+      name: '源菌（wujimjin)',
+      party: '自主黨',
+      avatarUrl: CANDIDATE_AVATARS.wujimjin,
+      statusLabel: '未開票',
+    },
+    {
+      ballotNumber: 3,
+      name: 'Velo',
+      party: '自主黨',
+      avatarUrl: CANDIDATE_AVATARS.velo,
+      statusLabel: '未開票',
+    },
+  ],
+};
+
+export const GOVERNOR_ELECTION: CurrentElectionInfo = {
+  title: '第二屆斯和府知事',
+  statusLabel: '尚未開票',
+  description:
+    '斯和府第二屆知事選舉，彙整三位候選人之號次、黨籍、民調支持度、開票狀態與完整政見內容，供府民查閱比較。',
+  candidates: [
+    {
+      ballotNumber: 1,
+      ballotName: '蕾娜（Snowy_sakura）',
+      displayName: '蕾娜（Snowy_sakura）',
+      constituency: '斯和府',
+      party: '無黨籍',
+      avatarUrl: CANDIDATE_AVATARS.snowySakura,
+      experiences: [],
+      achievements: [],
+      platforms: [
+        { key: '金融', text: '公款制度、穩定財源、經濟循環、建設參與。' },
+        {
+          key: '交通',
+          text: '優先改善交通、完成鐵路、地鐵翻修、跨縣市道路、技術官僚團隊。',
+        },
+        { key: '人才', text: '優先招募自願參與的縣民，必要時聘用外部人員。' },
+        { key: '地方治理', text: '傾聽地方聲音、舉辦活動、活化既有建築。' },
+      ],
+      statementLines: [],
+    },
+    {
+      ballotNumber: 2,
+      ballotName: '源菌（wujimjin)',
+      displayName: '源菌（wujimjin）',
+      constituency: '斯和府',
+      party: '自主黨',
+      avatarUrl: CANDIDATE_AVATARS.wujimjin,
+      experiences: [],
+      achievements: [],
+      platforms: [
+        {
+          key: '01',
+          text: '升級生電工業，重新規劃設施選址，縮小斯和東西南北的發展差距。',
+        },
+        {
+          key: '02',
+          text: '舉辦地方活動、出版斯和介紹書籍，吸引更多人口與遊客。',
+        },
+        {
+          key: '03',
+          text: '在各地建設驛站，改善交通建設缺乏實際用途的問題。',
+        },
+        {
+          key: '04',
+          text: '協助各二級行政區首長制定地方發展政策，改善人口外流。',
+        },
+        {
+          key: '05',
+          text: '推動都市更新計畫，重新整理既有都市，改善過度快速發展所衍生的問題。',
+        },
+        {
+          key: '06',
+          text: '持續提出以大斯和及人民為核心的實務政策，為後續執政者奠定發展基礎。',
+        },
+      ],
+      statementLines: [],
+    },
+    {
+      ballotNumber: 3,
+      ballotName: 'Velo',
+      displayName: 'Velo',
+      constituency: '斯和府',
+      party: '自主黨',
+      avatarUrl: CANDIDATE_AVATARS.velo,
+      experiences: [],
+      achievements: [],
+      platforms: [
+        {
+          key: '01',
+          text: '建立中央管理組織，由各省級首長共同參與決策、政策協調及資源分配。',
+        },
+        {
+          key: '02',
+          text: '在其他府市建設發電設施及相關工業，吸引人口與資源，縮小區域發展差距。',
+        },
+        {
+          key: '03',
+          text: '推動跨府市交流，透過聯合活動、合作建設及跨區域計畫促進地方合作。',
+        },
+        {
+          key: '04',
+          text: '調整財政預算分配，將部分大型建設計畫的資金轉移至地方，優先改善各省市的基礎建設。',
+        },
+      ],
+      statementLines: [],
     },
   ],
 };

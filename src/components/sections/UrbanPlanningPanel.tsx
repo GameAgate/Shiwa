@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Lock, Maximize2, Map } from 'lucide-react';
+import { ExternalLink, Maximize2, Map } from 'lucide-react';
 import {
   ADMINISTRATIVE_REGIONS,
   HIGHWAY_MAP,
@@ -105,14 +105,28 @@ export function UrbanPlanningPanel({ activeSubId }: UrbanPlanningPanelProps) {
 
   if (activeSubId === 'road-map') {
     return (
-      <div className="mt-8 flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-indigo-300/18 bg-[#060919]/80 px-6 py-12 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-indigo-300/20 bg-indigo-950/60 text-indigo-300">
-          <Lock className="h-5 w-5" aria-hidden="true" />
+      <div className="mt-8 flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-indigo-300/18 bg-[#060919]/80 px-6 py-12 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-950/60 text-blue-300">
+          <Map className="h-5 w-5" aria-hidden="true" />
         </div>
         <h2 className="font-display mt-4 text-2xl font-semibold tracking-wider text-white">
           道路圖
         </h2>
-        <p className="mt-2 text-sm text-slate-300/85">未開放</p>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300/85">
+          前往維爾多導航系統，線上瀏覽完整道路圖與路線規劃。
+        </p>
+        <a
+          href="https://gameagate.github.io/verdomap/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-2.5 text-sm font-semibold tracking-wider text-white transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 whitespace-nowrap"
+        >
+          <span>開啟維爾多導航</span>
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+        <p className="mt-3 font-mono text-xs text-slate-400">
+          https://gameagate.github.io/verdomap/
+        </p>
       </div>
     );
   }
