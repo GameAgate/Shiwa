@@ -283,24 +283,29 @@ export const UNREGISTERED_RESIDENTS: string[] = [
   '.Gameagate5668(副帳)',
 ];
 
-export const CURRENT_OFFICES = [
-  { role: '府長', holder: 'Snowy_sakura' },
-  { role: '副府長', holder: '空缺' },
+export const CENTRAL_OFFICIALS = [
+  { role: '實習管理員', holders: ['_phantomXX_'] },
+  { role: '玩家議員', holders: ['GameAgate636934', 'Wujimjin'] },
+];
+
+export const LOCAL_GOVERNOR = {
+  role: '府知事',
+  holder: 'Snowy_sakura',
+};
+
+export const LOCAL_MAYORS = [
   { role: '斯和市長', holder: 'Gameagate636934' },
   { role: '八千代市長', holder: '_phantomXX_' },
   { role: '守矢市長', holder: 'KudoCloun' },
   { role: '坂本市長', holder: 'MMeteorM' },
+  { role: '三河市長', holder: 'Wujimjin' },
   { role: '新川町長', holder: 'hihihhh668' },
   { role: '神宮寺町長', holder: '.Yan080714' },
-  { role: '三河市長', holder: 'Wujimjin' },
-  { role: '元老', holder: 'Subv3rt' },
-  { role: '榮譽市民', holder: 'LinMo829' },
 ];
 
-export const SEAT_ALLOCATIONS = [
-  { label: '府長席位', value: '1/1' },
-  { label: '副府長席位', value: '0/1' },
-  { label: '議員席位', value: '1/2' },
+export const HONORARY_TITLES = [
+  { role: '元老', holder: 'Subv3rt' },
+  { role: '榮譽市民', holder: 'LinMo829' },
 ];
 
 export const ADDRESS_REGULATIONS: string[] = [

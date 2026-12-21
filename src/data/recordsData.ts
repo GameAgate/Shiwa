@@ -524,3 +524,33 @@ export const MARQUEE_MESSAGES: string[] = [
   '守望相助新運動：半夜聽到樓上彈珠聲請回敲〈大悲咒〉節奏：鄰里之間貴在互動，面對深夜神祕的地板彈珠聲，請以掃把柄敲擊天花板進行友善的音樂交流。',
   '太空安全宣導：隕石墜落時請撐開透明雨傘防禦：為防範突發性天體撞擊，氣象局提醒民眾隨身攜帶抗UV摺疊傘，遇到隕石雨時請優雅撐傘並靠右側行走。',
 ];
+
+export interface HonorRollEntry {
+  id: string;
+  date: string;
+  message: string;
+}
+
+export const HONOR_ROLL_ENTRIES: HonorRollEntry[] = [
+  {
+    id: 'hr-1',
+    date: '11/24',
+    message: '賀！本縣於今日升格改製成斯和府',
+  },
+  {
+    id: 'hr-2',
+    date: '12/13',
+    message: '恭喜GameAgate636934和Wujimjin擔任斯和地區議員',
+  },
+  {
+    id: 'hr-3',
+    date: '12/16',
+    message: '恭喜本府居民GameAgate636934成為自主黨第一屆黨主席',
+  },
+  {
+    id: 'hr-4',
+    date: '12/20',
+    message: '恭喜本府居民_phantomXX_成為選拔之實習管理員',
+  },
+];
+

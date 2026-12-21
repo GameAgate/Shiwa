@@ -2,13 +2,11 @@ import { FormEvent, useMemo, useState } from 'react';
 import { AlertTriangle, Check, Copy, Lock, Search } from 'lucide-react';
 import {
   ADDRESS_REGULATIONS,
-  CURRENT_OFFICES,
   HOUSEHOLD_REGISTRATIONS,
   POPULATION_METRICS,
-  SEAT_ALLOCATIONS,
-  SIX_MINISTRIES,
   UNREGISTERED_RESIDENTS,
 } from '../../data/prefectureData';
+import { CurrentOfficialsPanel } from './CurrentOfficialsPanel';
 
 interface ResidentAffairsPanelProps {
   activeSubId: string;
@@ -145,6 +143,10 @@ export function ResidentAffairsPanel({ activeSubId }: ResidentAffairsPanelProps)
     if (!normalizedQuery) return UNREGISTERED_RESIDENTS;
     return UNREGISTERED_RESIDENTS.filter((m) => m.toLowerCase().includes(normalizedQuery));
   }, [normalizedQuery]);
+
+  if (activeSubId === 'current-officials') {
+    return <CurrentOfficialsPanel />;
+  }
 
   if (activeSubId === 'residence-lookup') {
     return (
@@ -512,100 +514,30 @@ export function ResidentAffairsPanel({ activeSubId }: ResidentAffairsPanelProps)
         )}
       </div>
 
-      {/* Unregistered Residents & Current Offices */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-indigo-300/16 bg-[#060919]/80 p-6 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-indigo-300/12 pb-3">
-            <h3 className="font-display text-lg font-semibold tracking-wider text-white">
-              斯和府居住登記（無戶籍）
-            </h3>
-            <span className="font-mono text-xs text-slate-400 tabular-nums">
-              {filteredUnregistered.length} 人
-            </span>
-          </div>
-          {filteredUnregistered.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-500">無符合項目</p>
-          ) : (
-            <ul className="mt-4 space-y-2 text-sm text-slate-200">
-              {filteredUnregistered.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="rounded-xl border border-indigo-300/16 bg-[#060919]/80 p-6 lg:col-span-7">
-          <h3 className="font-display border-b border-indigo-300/12 pb-3 text-lg font-semibold tracking-wider text-white">
-            現任職務與席位配置
-          </h3>
-
-          <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
-            {CURRENT_OFFICES.map((item) => (
-              <div
-                key={item.role}
-                className="flex items-center justify-between gap-3 border-b border-indigo-300/8 pb-2 text-sm"
-              >
-                <dt className="text-slate-400">{item.role}</dt>
-                <dd
-                  className={`font-medium ${
-                    item.holder === '空缺' ? 'text-slate-500' : 'text-indigo-100'
-                  }`}
-                >
-                  {item.holder}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-5 flex flex-wrap items-center gap-6 border-t border-indigo-300/15 pt-4 text-xs text-slate-300">
-            {SEAT_ALLOCATIONS.map((seat) => (
-              <div key={seat.label} className="flex items-center gap-2">
-                <span className="text-slate-400">{seat.label}</span>
-                <span className="font-mono font-semibold text-blue-300 tabular-nums">
-                  {seat.value}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Six Ministries (Snowy_sakura Administration) */}
+      {/* Unregistered Residents */}
       <div className="rounded-xl border border-indigo-300/16 bg-[#060919]/80 p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-indigo-300/12 pb-3">
+        <div className="flex items-center justify-between border-b border-indigo-300/12 pb-3">
           <h3 className="font-display text-lg font-semibold tracking-wider text-white">
-            六部（Snowy_sakura 上任後新制）
+            斯和府居住登記（無戶籍）
           </h3>
-          <span className="text-xs text-slate-400">共 {SIX_MINISTRIES.length} 項職務</span>
+          <span className="font-mono text-xs text-slate-400 tabular-nums">
+            {filteredUnregistered.length} 人
+          </span>
         </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SIX_MINISTRIES.map((ministry) => {
-            const hasResponsibility = Boolean(ministry.responsibility);
-            return (
-              <div
-                key={ministry.id}
-                className="flex flex-col justify-between rounded-lg border border-indigo-300/14 bg-[#050816]/75 p-4"
+        {filteredUnregistered.length === 0 ? (
+          <p className="mt-4 text-sm text-slate-500">無符合項目</p>
+        ) : (
+          <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm text-slate-200 sm:grid-cols-2 md:grid-cols-3">
+            {filteredUnregistered.map((name) => (
+              <li
+                key={name}
+                className="rounded-lg border border-indigo-300/12 bg-[#050816]/65 px-3.5 py-2.5"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3 border-b border-indigo-300/10 pb-2.5">
-                    <h4 className="font-display text-base font-semibold tracking-wider text-blue-200">
-                      {ministry.name}
-                    </h4>
-                    <span className="text-sm font-medium text-indigo-100">
-                      {ministry.minister}
-                    </span>
-                  </div>
-                  {hasResponsibility && (
-                    <p className="mt-3 text-xs leading-relaxed text-slate-300/90">
-                      {ministry.responsibility}
-                    </p>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                {name}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

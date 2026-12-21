@@ -22,6 +22,7 @@ import { AuroraMarquee } from './components/AuroraMarquee';
 import { BulletinDrawer } from './components/BulletinDrawer';
 import { ElectionPage } from './components/ElectionPage';
 import { EntertainmentPage } from './components/EntertainmentPage';
+import { HonorRollSection } from './components/HonorRollSection';
 import { ImageLightbox } from './components/ImageLightbox';
 import { PrefectureAnthemPage } from './components/PrefectureAnthemPage';
 import { PrefectureEmblem } from './components/PrefectureEmblem';
@@ -441,6 +442,9 @@ export default function App() {
                   </span>
                 </button>
               </div>
+
+              {/* Homepage Honor Roll */}
+              <HonorRollSection />
 
               {/* Homepage Image Showcase Gallery */}
               <ShowcaseGallery />

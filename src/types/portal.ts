@@ -96,15 +96,20 @@ export const PORTAL_ENTRIES: CorePortalEntry[] = [
     id: 'resident-affairs',
     title: '居民事務',
     englishTitle: 'Resident Affairs',
-    summary: '成員查看、居民住處查詢、公款申請等',
+    summary: '成員查看、本屆官員、居民住處查詢、公款申請等',
     accentHue: 'indigo',
     overviewParagraph:
-      '整合斯和府居民名冊查驗、居住門牌位置查詢與公款建設申請，協助府內成員核對戶籍資訊並提交申請清單。',
+      '整合斯和府居民名冊查驗、本屆中央與地方官員名錄、居住門牌位置查詢與公款建設申請，協助府內成員核對戶籍與政務資訊。',
     subSections: [
       {
         id: 'member-directory',
         label: '成員查看',
         description: '瀏覽已登錄之斯和府成員名冊與基本資料檢索。',
+      },
+      {
+        id: 'current-officials',
+        label: '本屆官員',
+        description: '查閱本屆中央與地方各職位官員及附屬六部名錄。',
       },
       {
         id: 'residence-lookup',
