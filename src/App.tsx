@@ -421,7 +421,7 @@ export default function App() {
                     </span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-blue-300/90">
-                        <span>第二屆斯和府知事（未開票）</span>
+                        <span>第二屆斯和府知事（階段性開票）</span>
                         <span aria-hidden="true">·</span>
                         <span className="text-slate-300">
                           第一次中央議員民選結果已公告

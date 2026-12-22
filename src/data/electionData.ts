@@ -312,9 +312,57 @@ export const GOVERNOR_ELECTION_RESULT: ElectionOutcomeInfo = {
   ],
 };
 
+export interface VoteBatchStage {
+  id: number;
+  timeLabel: string;
+  timestampMs: number;
+  /** Keyed by candidate ballotNumber (1 = 蕾娜, 2 = 源菌, 3 = Velo) */
+  deltas: Record<number, number>;
+}
+
+/** Total valid ballots for the 2nd Shiwa Governor election. */
+export const GOVERNOR_TOTAL_VALID_VOTES = 12;
+
+/**
+ * Real-world UTC+8 staged news-broadcast vote counting schedule (2026-12-22).
+ * Before each stage's timestampMs passes, votes remain locked and unrevealed.
+ */
+export const GOVERNOR_VOTE_STAGES: VoteBatchStage[] = [
+  {
+    id: 1,
+    timeLabel: '23:01',
+    timestampMs: Date.parse('2026-12-22T23:01:00+08:00'),
+    deltas: { 1: 1, 3: 1 },
+  },
+  {
+    id: 2,
+    timeLabel: '23:02',
+    timestampMs: Date.parse('2026-12-22T23:02:00+08:00'),
+    deltas: { 1: 1, 2: 1 },
+  },
+  {
+    id: 3,
+    timeLabel: '23:03',
+    timestampMs: Date.parse('2026-12-22T23:03:00+08:00'),
+    deltas: { 1: 3 },
+  },
+  {
+    id: 4,
+    timeLabel: '23:04',
+    timestampMs: Date.parse('2026-12-22T23:04:00+08:00'),
+    deltas: { 1: 2 },
+  },
+  {
+    id: 5,
+    timeLabel: '23:05',
+    timestampMs: Date.parse('2026-12-22T23:05:00+08:00'),
+    deltas: { 1: 3 },
+  },
+];
+
 export const GOVERNOR_ELECTION: CurrentElectionInfo = {
   title: '第二屆斯和府知事',
-  statusLabel: '尚未開票',
+  statusLabel: '階段性開票',
   description:
     '斯和府第二屆知事選舉，彙整三位候選人之號次、黨籍、民調支持度、開票狀態與完整政見內容，供府民查閱比較。',
   candidates: [

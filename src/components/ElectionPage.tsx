@@ -3,10 +3,12 @@ import {
   ArrowLeft,
   Award,
   BarChart3,
+  Check,
   CheckCircle2,
   Clock,
   Landmark,
   Maximize2,
+  Radio,
   Search,
   Trophy,
   X,
@@ -17,11 +19,11 @@ import {
   FIRST_PARLIAMENT_RESULT,
   GOVERNOR_ELECTION,
   GOVERNOR_ELECTION_POLL,
-  GOVERNOR_ELECTION_RESULT,
   INTERNAL_POLL,
 } from '../data/electionData';
 import { FLAG_IMAGE_URL, SEAL_IMAGE_URL } from '../types/portal';
 import { ImageLightbox } from './ImageLightbox';
+import { LiveVoteTallyPanel, useGovernorLiveTally } from './LiveVoteTally';
 
 interface ElectionPageProps {
   onBackHome: () => void;
@@ -85,8 +87,17 @@ export function ElectionPage({ onBackHome }: ElectionPageProps) {
     title: string;
   } | null>(null);
 
+  const tally = useGovernorLiveTally();
+
   const activeElection =
     activeElectionTab === 'governor-2' ? GOVERNOR_ELECTION : CURRENT_ELECTION;
+
+  const governorStatusText =
+    tally.phase === 'completed'
+      ? '開票完成'
+      : tally.phase === 'counting'
+        ? '即時開票中'
+        : '尚未開票';
 
   const activeGovernorCandidate: ElectionCandidate =
     GOVERNOR_ELECTION.candidates.find(
@@ -206,7 +217,10 @@ export function ElectionPage({ onBackHome }: ElectionPageProps) {
           </div>
 
           <p className="text-xs font-medium tracking-[0.28em] text-amber-200/90 md:text-sm">
-            斯和府選舉公報 · {activeElection.statusLabel}
+            斯和府選舉公報 ·{' '}
+            {activeElectionTab === 'governor-2'
+              ? governorStatusText
+              : activeElection.statusLabel}
           </p>
 
           <h1
@@ -238,17 +252,33 @@ export function ElectionPage({ onBackHome }: ElectionPageProps) {
               }`}
             >
               <div>
-                <div className="text-[11px] tracking-[0.18em] text-amber-200/85">
-                  進行中・三位候選人
+                <div className="text-[11px] tracking-[0.18em] text-amber-200/85 tabular-nums">
+                  {tally.phase === 'completed'
+                    ? `已結束・有效票 ${tally.totalValidVotes} 票`
+                    : tally.phase === 'counting'
+                      ? `即時開票中・${tally.totalVotes} / ${tally.totalValidVotes} 票`
+                      : `進行中・有效票 ${tally.totalValidVotes} 票`}
                 </div>
                 <div className="font-display mt-1 text-xl font-bold tracking-[0.12em]">
                   第二屆斯和府知事
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-300/40 bg-amber-950/40 px-3 py-1.5 text-xs font-medium text-amber-200 whitespace-nowrap shrink-0">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>未開票</span>
-              </span>
+              {tally.phase === 'completed' ? (
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300/40 bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-emerald-200 whitespace-nowrap shrink-0">
+                  <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>已開票</span>
+                </span>
+              ) : tally.phase === 'counting' ? (
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-rose-300/50 bg-rose-950/55 px-3 py-1.5 text-xs font-medium text-rose-200 whitespace-nowrap shrink-0">
+                  <Radio className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>開票中</span>
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-300/40 bg-amber-950/40 px-3 py-1.5 text-xs font-medium text-amber-200 whitespace-nowrap shrink-0">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>尚未開票</span>
+                </span>
+              )}
             </button>
 
             <button
@@ -308,14 +338,26 @@ export function ElectionPage({ onBackHome }: ElectionPageProps) {
                   (r) => r.ballotNumber === candidate.ballotNumber
                 );
                 const pollPct = pollEntry?.percentage ?? 0;
+                const liveVotes =
+                  tally.votesByBallot[candidate.ballotNumber] ?? 0;
+                const livePct =
+                  tally.totalVotes > 0
+                    ? (liveVotes / tally.totalVotes) * 100
+                    : 0;
+                const liveDelta =
+                  tally.latestDeltas[candidate.ballotNumber] ?? 0;
+                const isWinner =
+                  tally.winnerBallotNumber === candidate.ballotNumber;
 
                 return (
                   <div
                     key={candidate.ballotNumber}
-                    className={`group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 ${
-                      isActive
-                        ? 'border-amber-200/70 bg-gradient-to-b from-[#0E1633] to-[#050816] shadow-[0_24px_70px_rgba(37,99,235,0.28),0_0_40px_rgba(232,201,122,0.14)] -translate-y-1'
-                        : 'border-indigo-300/20 bg-[#050816]/85 hover:border-indigo-300/50 hover:-translate-y-0.5'
+                    className={`group relative flex flex-col overflow-hidden rounded-2xl border-2 transition-all duration-500 ${
+                      isWinner
+                        ? 'border-emerald-400 bg-gradient-to-b from-emerald-950/60 via-[#07181E] to-[#040C10] shadow-[0_24px_70px_rgba(16,185,129,0.28),0_0_40px_rgba(52,211,153,0.18)] -translate-y-1'
+                        : isActive
+                          ? 'border-amber-200/70 bg-gradient-to-b from-[#0E1633] to-[#050816] shadow-[0_24px_70px_rgba(37,99,235,0.28),0_0_40px_rgba(232,201,122,0.14)] -translate-y-1'
+                          : 'border-indigo-300/20 bg-[#050816]/85 hover:border-indigo-300/50 hover:-translate-y-0.5'
                     }`}
                   >
                     {/* Tall Heroic Portrait */}
@@ -330,9 +372,27 @@ export function ElectionPage({ onBackHome }: ElectionPageProps) {
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050816] via-[#050816]/25 to-transparent"
                       />
 
-                      {/* Ballot Numeral Overlay */}
-                      <div className="absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200/50 bg-[#04060E]/80 font-display text-2xl font-bold text-amber-100 backdrop-blur-sm tabular-nums">
-                        {candidate.ballotNumber}
+                      {/* Ballot Numeral / Winner Check Overlay */}
+                      <div className="absolute left-4 top-4 flex items-center gap-2">
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-xl border font-display text-2xl font-bold backdrop-blur-sm tabular-nums ${
+                            isWinner
+                              ? 'border-emerald-300/90 bg-emerald-500 text-slate-950 shadow-[0_0_24px_rgba(16,185,129,0.5)]'
+                              : 'border-amber-200/50 bg-[#04060E]/80 text-amber-100'
+                          }`}
+                        >
+                          {isWinner ? (
+                            <Check className="h-7 w-7 stroke-[3]" aria-hidden="true" />
+                          ) : (
+                            candidate.ballotNumber
+                          )}
+                        </div>
+                        {isWinner && (
+                          <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-300/80 bg-emerald-950/85 px-2.5 py-1.5 text-xs font-bold tracking-wider text-emerald-200 backdrop-blur-sm">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                            <span>勝選</span>
+                          </span>
+                        )}
                       </div>
 
                       {/* Zoom Trigger */}
@@ -383,21 +443,49 @@ export function ElectionPage({ onBackHome }: ElectionPageProps) {
                       <div className="flex w-full items-end justify-between gap-4 border-b border-indigo-300/12 pb-4">
                         <div>
                           <div className="text-[11px] tracking-[0.16em] text-slate-400">
-                            民調支持度
+                            目前得票
                           </div>
-                          <div className="mt-1 font-mono text-4xl font-bold leading-none text-blue-200 tabular-nums">
-                            {pollPct}%
+                          <div className="mt-1 flex items-baseline gap-2">
+                            <span
+                              className={`font-mono text-4xl font-bold leading-none tabular-nums ${
+                                isWinner
+                                  ? 'text-emerald-200'
+                                  : liveVotes > 0
+                                    ? 'text-white'
+                                    : 'text-slate-300'
+                              }`}
+                            >
+                              {liveVotes}
+                            </span>
+                            <span className="text-xs font-medium text-slate-400">
+                              票（{livePct.toFixed(1)}%）
+                            </span>
                           </div>
                         </div>
 
                         <div className="text-right">
                           <div className="text-[11px] tracking-[0.16em] text-slate-400">
-                            開票結果
+                            民調 {pollPct}%
                           </div>
-                          <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-amber-300/35 bg-amber-950/40 px-3 py-1 text-xs font-semibold text-amber-200">
-                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>未開票</span>
-                          </div>
+                          {isWinner ? (
+                            <div className="mt-1.5 inline-flex items-center gap-1 rounded-md border border-emerald-300/80 bg-emerald-500/25 px-2.5 py-1 text-xs font-bold text-emerald-100">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                              <span>當選</span>
+                            </div>
+                          ) : liveDelta > 0 && tally.phase !== 'waiting' ? (
+                            <div className="mt-1.5 inline-flex items-center gap-1 rounded-md border border-rose-300/55 bg-rose-500/25 px-2.5 py-1 font-mono text-xs font-bold text-rose-100 tabular-nums">
+                              <span>+{liveDelta}</span>
+                            </div>
+                          ) : tally.phase === 'waiting' ? (
+                            <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-amber-300/35 bg-amber-950/40 px-2.5 py-1 text-xs font-semibold text-amber-200">
+                              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>未開票</span>
+                            </div>
+                          ) : (
+                            <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-indigo-300/30 bg-slate-900/60 px-2.5 py-1 text-xs font-medium text-slate-200">
+                              <span>{tally.phase === 'completed' ? '已開票' : '計票中'}</span>
+                            </div>
+                          )}
                         </div>
                       </div>
 
@@ -421,138 +509,82 @@ export function ElectionPage({ onBackHome }: ElectionPageProps) {
               })}
             </div>
 
-            {/* Grand Dual Scoreboard: 民調結果 & 開票結果 */}
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <div className="rounded-2xl border border-indigo-300/20 bg-[#060919]/85 p-7 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-300/15 pb-4">
-                  <div className="flex items-center gap-3">
-                    <BarChart3
-                      className="h-5 w-5 text-blue-300"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-display text-xl font-bold tracking-wider text-white">
-                      {GOVERNOR_ELECTION_POLL.title}
-                    </h3>
-                  </div>
-                  <span className="text-xs tracking-wider text-slate-400">
-                    {GOVERNOR_ELECTION_POLL.subtitle}
-                  </span>
+            {/* Full-Width News Broadcast Live Vote Tally Console */}
+            <LiveVoteTallyPanel tally={tally} />
+
+            {/* Poll Results Comparison Reference */}
+            <div className="rounded-2xl border border-indigo-300/20 bg-[#060919]/85 p-7 md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-300/15 pb-4">
+                <div className="flex items-center gap-3">
+                  <BarChart3
+                    className="h-5 w-5 text-blue-300"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-display text-xl font-bold tracking-wider text-white">
+                    {GOVERNOR_ELECTION_POLL.title}（選前參考）
+                  </h3>
                 </div>
-
-                <div className="mt-6 space-y-6">
-                  {GOVERNOR_ELECTION_POLL.results.map((item) => {
-                    const barClass =
-                      item.ballotNumber === 1
-                        ? 'from-purple-500 via-fuchsia-400 to-purple-300'
-                        : item.ballotNumber === 2
-                          ? 'from-blue-600 via-sky-400 to-cyan-300'
-                          : 'from-indigo-500 via-blue-400 to-sky-300';
-
-                    return (
-                      <div key={item.name} className="space-y-2.5">
-                        <div className="flex items-center justify-between gap-4">
-                          <div className="flex min-w-0 items-center gap-4">
-                            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-indigo-300/35 bg-[#03050C]">
-                              <PortraitImage
-                                src={item.avatarUrl}
-                                alt={item.name}
-                                className="h-full w-full"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-display text-base font-bold text-white">
-                                  {item.ballotNumber}號 {item.name}
-                                </span>
-                                {item.party && (
-                                  <span
-                                    className={`rounded border px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap ${partyLabelClass(item.party)}`}
-                                  >
-                                    {item.party}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                          <span className="font-mono text-2xl font-bold text-blue-100 tabular-nums shrink-0">
-                            {item.percentage}%
-                          </span>
-                        </div>
-                        <div className="h-3.5 w-full overflow-hidden rounded-full bg-slate-900/90">
-                          <div
-                            className={`h-full rounded-full bg-gradient-to-r ${barClass} transition-all duration-500`}
-                            style={{ width: `${Math.min(item.percentage, 100)}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {GOVERNOR_ELECTION_POLL.note && (
-                  <p className="mt-5 border-t border-indigo-300/10 pt-3.5 text-xs text-slate-400">
-                    {GOVERNOR_ELECTION_POLL.note}
-                  </p>
-                )}
+                <span className="text-xs tracking-wider text-slate-400">
+                  {GOVERNOR_ELECTION_POLL.subtitle}
+                </span>
               </div>
 
-              <div className="rounded-2xl border border-indigo-300/20 bg-[#060919]/85 p-7 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-300/15 pb-4">
-                  <div className="flex items-center gap-3">
-                    <Trophy
-                      className="h-5 w-5 text-amber-300"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-display text-xl font-bold tracking-wider text-white">
-                      {GOVERNOR_ELECTION_RESULT.title}
-                    </h3>
-                  </div>
-                  <span className="text-xs tracking-wider text-amber-200/90">
-                    尚未開票
-                  </span>
-                </div>
+              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {GOVERNOR_ELECTION_POLL.results.map((item) => {
+                  const barClass =
+                    item.ballotNumber === 1
+                      ? 'from-purple-500 via-fuchsia-400 to-purple-300'
+                      : item.ballotNumber === 2
+                        ? 'from-blue-600 via-sky-400 to-cyan-300'
+                        : 'from-indigo-500 via-blue-400 to-sky-300';
 
-                <ul className="mt-6 space-y-4">
-                  {GOVERNOR_ELECTION_RESULT.entries.map((entry) => (
-                    <li
-                      key={entry.ballotNumber}
-                      className="flex items-center justify-between gap-4 rounded-xl border border-indigo-300/16 bg-[#04060E]/80 p-4"
+                  return (
+                    <div
+                      key={item.name}
+                      className="space-y-3 rounded-xl border border-indigo-300/15 bg-[#04060E]/80 p-4"
                     >
-                      <div className="flex min-w-0 items-center gap-4">
-                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-indigo-300/35 bg-[#03050C]">
-                          <PortraitImage
-                            src={entry.avatarUrl}
-                            alt={entry.name}
-                            className="h-full w-full"
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs text-slate-400 tabular-nums">
-                            {entry.ballotNumber}號候選人
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-indigo-300/35 bg-[#03050C]">
+                            <PortraitImage
+                              src={item.avatarUrl}
+                              alt={item.name}
+                              className="h-full w-full"
+                            />
                           </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-2">
-                            <span className="font-display text-lg font-bold text-white">
-                              {entry.name}
-                            </span>
-                            {entry.party && (
+                          <div className="min-w-0">
+                            <div className="truncate font-display text-sm font-bold text-white">
+                              {item.ballotNumber}號 {item.name}
+                            </div>
+                            {item.party && (
                               <span
-                                className={`rounded border px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap ${partyLabelClass(entry.party)}`}
+                                className={`mt-1 inline-block rounded border px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap ${partyLabelClass(item.party)}`}
                               >
-                                {entry.party}
+                                {item.party}
                               </span>
                             )}
                           </div>
                         </div>
+                        <span className="font-mono text-2xl font-bold text-blue-100 tabular-nums shrink-0">
+                          {item.percentage}%
+                        </span>
                       </div>
-
-                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/35 bg-amber-950/40 px-3.5 py-2 text-xs font-semibold text-amber-200 whitespace-nowrap shrink-0">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{entry.statusLabel}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                      <div className="h-3 w-full overflow-hidden rounded-full bg-slate-900/90">
+                        <div
+                          className={`h-full rounded-full bg-gradient-to-r ${barClass} transition-all duration-500`}
+                          style={{ width: `${Math.min(item.percentage, 100)}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
+
+              {GOVERNOR_ELECTION_POLL.note && (
+                <p className="mt-5 border-t border-indigo-300/10 pt-3.5 text-xs text-slate-400">
+                  {GOVERNOR_ELECTION_POLL.note}
+                </p>
+              )}
             </div>
 
             {/* Grand Active Governor Candidate Platform Showcase */}
