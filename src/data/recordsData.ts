@@ -552,5 +552,10 @@ export const HONOR_ROLL_ENTRIES: HonorRollEntry[] = [
     date: '12/20',
     message: '恭喜本府居民_phantomXX_成為選拔之實習管理員',
   },
+  {
+    id: 'hr-5',
+    date: '12/23',
+    message: '恭喜蕾娜以10票破紀錄高票勝選斯和府知事',
+  },
 ];
 

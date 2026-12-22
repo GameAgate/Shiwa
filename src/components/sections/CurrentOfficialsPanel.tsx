@@ -207,11 +207,11 @@ export function CurrentOfficialsPanel() {
               </h4>
             </div>
             <span className="text-xs text-red-200/80 tabular-nums">
-              Snowy_sakura 上任後新制 · 共 {SIX_MINISTRIES.length} 項職務
+              六部官員 · 共 {SIX_MINISTRIES.length} 項職務
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {SIX_MINISTRIES.map((ministry) => {
               const hasResponsibility = Boolean(ministry.responsibility);
               return (
@@ -228,9 +228,15 @@ export function CurrentOfficialsPanel() {
                       <h5 className="font-display text-base font-bold tracking-wider text-red-100">
                         {ministry.name}
                       </h5>
-                      <span className="text-sm font-semibold text-white">
-                        {ministry.minister}
-                      </span>
+                      {ministry.minister ? (
+                        <span className="text-sm font-semibold text-white">
+                          {ministry.minister}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-rose-200/60">
+                          —
+                        </span>
+                      )}
                     </div>
                     {hasResponsibility && (
                       <p className="mt-3 text-xs leading-relaxed text-rose-100/85">

@@ -196,7 +196,7 @@ export const OFFICIALS_HISTORY: OfficialOfficeGroup[] = [
 
 export const POPULATION_METRICS = [
   { label: '總居民數', value: '46' },
-  { label: '已登記府民數', value: '38' },
+  { label: '已登記府民數', value: '39' },
   { label: '流動人口(居民)', value: '3' },
   { label: '不活躍 (2026.09.18)', value: '14' },
   { label: '中央統計活躍人口', value: '8' },
@@ -239,7 +239,7 @@ export const HOUSEHOLD_REGISTRATIONS: DistrictRoster[] = [
   },
   {
     district: '三河市',
-    members: ['wujimjin', '.Zfy716'],
+    members: ['wujimjin', '.Zfy716', 'YUTIAN'],
   },
   {
     district: '守矢市',
@@ -278,7 +278,6 @@ export const UNREGISTERED_RESIDENTS: string[] = [
   'lew',
   '餅乾',
   '英國佬',
-  'YUTIAN',
   'GameAgate636934',
   '.Gameagate5668(副帳)',
 ];
@@ -289,18 +288,19 @@ export const CENTRAL_OFFICIALS = [
 ];
 
 export const LOCAL_GOVERNOR = {
-  role: '府知事',
+  role: '斯和府知事',
   holder: 'Snowy_sakura',
 };
 
 export const LOCAL_MAYORS = [
-  { role: '斯和市長', holder: 'Gameagate636934' },
-  { role: '八千代市長', holder: '_phantomXX_' },
-  { role: '守矢市長', holder: 'KudoCloun' },
-  { role: '坂本市長', holder: 'MMeteorM' },
-  { role: '三河市長', holder: 'Wujimjin' },
+  { role: '斯和市長', holder: 'QAQ0426' },
+  { role: '守矢市長', holder: 'Kudocloun' },
+  { role: '八千代市長', holder: '_PhantomXX' },
+  { role: '坂本村村長', holder: 'MMeteorM' },
+  { role: '三河市市長', holder: 'Wujimjin' },
   { role: '新川町長', holder: 'hihihhh668' },
   { role: '神宮寺町長', holder: '.Yan080714' },
+  { role: '秋宮町長', holder: '.qiye2143' },
 ];
 
 export const HONORARY_TITLES = [
@@ -454,45 +454,15 @@ export interface MinistryItem {
 export const SIX_MINISTRIES: MinistryItem[] = [
   {
     id: 'hubu',
-    name: '戶部尚書',
-    minister: 'Gameagate636934',
+    name: '戶部',
+    minister: '',
     responsibility: '負責清查與調查戶口、稅務財政',
   },
   {
     id: 'libu-rites',
-    name: '禮部尚書',
-    minister: 'wujimjin',
+    name: '禮部',
+    minister: 'wujim',
     responsibility: '負責對外事務、辦理活動',
-  },
-  {
-    id: 'mishujian',
-    name: '秘書監',
-    minister: 'MMeteorM',
-    responsibility: '',
-  },
-  {
-    id: 'libu-civil',
-    name: '吏部尚書',
-    minister: 'Snowy_sakura',
-    responsibility: '負責官員間的協調、協助處理糾紛',
-  },
-  {
-    id: 'bingbu',
-    name: '兵部尚書',
-    minister: 'Snowy_sakura',
-    responsibility: '',
-  },
-  {
-    id: 'xingbu',
-    name: '刑部尚書',
-    minister: 'Snowy_sakura',
-    responsibility: '',
-  },
-  {
-    id: 'gongbu',
-    name: '工部尚書',
-    minister: 'Snowy_sakura',
-    responsibility: '負責府內重要工程、公共建設',
   },
 ];
 
